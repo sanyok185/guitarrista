@@ -1290,6 +1290,31 @@ mark.todo {
   .free__note--c { width: 40px; right: 8%; top: 12%; }
 }
 
+/* Телефон під формою */
+.call { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; margin: 16px 0 0; font-size: 14px; color: var(--text-3); text-align: center; }
+.call__tel { font-weight: 600; font-size: 16px; color: var(--text); text-decoration: underline; text-decoration-color: rgba(208,72,20,.6); text-underline-offset: 4px; white-space: nowrap; }
+.call__hours { flex-basis: 100%; font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-3); }
+@media (hover: hover) { .call__tel:hover { color: var(--accent); } }
+
+/* Кнопка «Нагору» */
+.to-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: rgba(31,27,23,.88);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .35s ease-out, transform .35s ease-out, background-color .25s ease;
+}
+.to-top svg { width: 22px; height: 22px; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+body.is-locked .to-top { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .to-top:hover { background: var(--accent); } }
+@media (min-width: 768px) { .to-top { right: 28px; bottom: 28px; width: 56px; height: 56px; } }
+
 /* Поява при скролі: один раз, підйом 10px, 0.5s, крок 50ms (затримку ставить JS) */
 html.rv-on .rv:not(.rv-in) { opacity: 0; }
 html.rv-on .rv-in {

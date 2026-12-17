@@ -423,3 +423,24 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
 
   els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
 })();
+
+/* Кнопка «Нагору» */
+(function () {
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  btn.hidden = false;
+  var shown = false;
+  function update() {
+    var on = window.scrollY > window.innerHeight * 0.9;
+    if (on !== shown) { shown = on; btn.classList.toggle('is-shown', on); btn.tabIndex = on ? 0 : -1; }
+  }
+  btn.tabIndex = -1;
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var logo = document.querySelector('.header__logo');
+    if (logo) logo.focus({ preventScroll: true });
+  });
+})();
