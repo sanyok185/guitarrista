@@ -644,8 +644,8 @@ section { scroll-margin-top: 8px; }
   :root {
     --gutter: 40px;
     /* Ширина вмісту на великих екранах; поля по боках ростуть, полотно лишається на всю ширину */
-    --container: 1140px;
-    --px: max(clamp(40px, 5vw, 72px), calc((100% - var(--container)) / 2));
+    --container: 1300px;
+    --px: max(clamp(40px, 4vw, 56px), calc((100% - var(--container)) / 2));
     --px-hero: max(44px, calc((100% - var(--container)) / 2));
   }
 
