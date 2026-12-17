@@ -1060,27 +1060,6 @@ section { scroll-margin-top: 0; }
 /* =========================================================
    Зменшений рух
    ========================================================= */
-/* =========================================================
-   «Справжня сцена» — головна перевага з фото
-   ========================================================= */
-.why--stage { flex-direction: column; gap: 18px; padding: 0 0 8px; }
-.why__pic { margin: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; }
-.why__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.why--stage .why__text { padding: 0 16px; gap: 10px; }
-.why--stage .why__title { font-size: clamp(26px, 7.4vw, 32px); font-weight: 700; }
-.why--stage p { font-size: 15px; color: var(--text-2); }
-.why__facts { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.why__facts li {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  padding-left: 18px;
-  position: relative;
-}
-.why__facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-
 /* Тимчасові позначки місць, де потрібні факти від школи */
 mark.todo {
   background: rgba(208,72,20,.16);
@@ -1109,44 +1088,192 @@ mark.todo {
 .reviews .btn--ghost { color: var(--bg); }
 
 @media (min-width: 768px) {
-  .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .why--stage {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: stretch;
-    text-align: left;
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
-    box-shadow: inset 0 0 0 1px rgba(252,248,236,.08);
-    background: rgba(252,248,236,.03);
-  }
-  .why__pic { position: relative; flex: 0 0 40%; aspect-ratio: auto; min-height: 400px; border-radius: 0; }
-  .why__pic img { position: absolute; inset: 0; }
-  .why--stage .why__text {
-    align-items: flex-start;
-    justify-content: center;
-    gap: 16px;
-    padding: clamp(32px, 4.4vw, 64px);
-  }
-  .why--stage .why__title { font-size: clamp(36px, 3.6vw, 52px); letter-spacing: .02em; }
-  .why--stage p { max-width: 460px; font-size: 17px; }
-  .why__facts { margin-top: 8px; gap: 10px; }
-  .why__facts li { font-size: 13px; }
-
   .reviews.section { border-radius: 32px; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .why { padding: 28px 12px 32px; }
-  .why.why--stage { padding: 0; }
-  .why__title { font-size: 20px; }
-  .why__text p { font-size: 14px; }
-  .why--stage .why__text p { font-size: 16px; }
-  .pk { --size: 92px; }
 }
 @media (hover: hover) {
   .reviews .rev:hover { border-color: rgba(208,72,20,.45); }
   .reviews .btn--ghost:hover { color: var(--text); }
+}
+
+/* =========================================================
+   «Чому обирають» — бенто з чотирьох різних карток
+   ========================================================= */
+.why-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.why-bento .why {
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.why-bento .why__title { font-weight: 700; letter-spacing: .02em; }
+
+/* Наживо: фото на всю картку, текст поверх */
+.why--stage {
+  min-height: 460px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+.why__pic { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.why__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; transition: transform .5s var(--ease); }
+.why__pic::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(31,27,23,0) 30%, rgba(31,27,23,.55) 58%, rgba(31,27,23,.96) 100%);
+}
+.why--stage .why__text { padding: 24px 22px 26px; gap: 10px; }
+.why--stage .why__title { font-size: clamp(30px, 8.6vw, 38px); line-height: 1; }
+.why--stage p { font-size: 15px; color: var(--text-2); max-width: 460px; }
+.why__tag {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(31,27,23,.6);
+  border: 1px solid rgba(252,248,236,.18);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.why__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(208,72,20,.6); animation: live-dot 2.4s ease-out infinite; }
+@keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgba(208,72,20,.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(208,72,20,0); } }
+.why__facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.why__facts li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.why__facts li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+/* Нагороди і кав’ярня: великий медіатор виглядає з-за краю */
+.why--award, .why--cafe {
+  min-height: 210px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px 22px;
+}
+.why--award { background: #2A241F; box-shadow: inset 0 0 0 1px rgba(252,248,236,.07); }
+.why--cafe { background: var(--text); color: var(--bg); }
+.why--cafe .why__text p { color: rgba(31,27,23,.72); }
+.why-bento .why--award .pk, .why-bento .why--cafe .pk {
+  --size: 150px;
+  position: absolute;
+  top: -26px; right: -22px;
+  z-index: -1;
+}
+.why--cafe .why__title { max-width: 62%; }
+.why--award .why__title { max-width: 80%; }
+.why--award .why__title, .why--cafe .why__title { font-size: clamp(22px, 6.2vw, 26px); line-height: 1.05; }
+
+/* Перший урок: квиток з відривною частиною */
+.why-li--free { display: flex; }
+.why--ticket {
+  --notch: 13px;
+  --tear: 54px;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 230px;
+  padding: 0 22px 24px;
+  background: var(--accent);
+  color: var(--text);
+  box-shadow: none;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle var(--notch) at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat;
+  transition: transform .35s var(--ease), background-color .35s ease;
+}
+.ticket__stub {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  align-self: stretch;
+  height: var(--tear);
+  margin: 0 calc(var(--notch) * -0.2);
+  padding: 0 calc(var(--notch) * .2);
+  border-bottom: 2px dashed rgba(252,248,236,.45);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(252,248,236,.85);
+}
+.ticket__stub span:last-child { font-size: 14px; color: var(--text); }
+.why--ticket .why__text { padding-right: 52px; gap: 8px; }
+.why--ticket .why__title { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.02; }
+.why--ticket .why__text p { color: rgba(252,248,236,.88); }
+.why-bento .why--ticket .why__arr {
+  top: auto; bottom: 22px; right: 20px;
+  border-color: var(--text);
+  color: var(--text);
+}
+.why--ticket:focus-visible { outline: none; background-color: var(--accent-hover); }
+.why--ticket:focus-visible .ticket__stub { color: var(--text); }
+
+@media (min-width: 768px) {
+  .why-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "stage stage" "award award" "cafe free";
+    gap: 18px;
+  }
+  .why--stage { grid-area: stage; }
+  .why--award { grid-area: award; }
+  .why--cafe { grid-area: cafe; }
+  .why-li--free { grid-area: free; }
+
+  .why-bento .why {
+    align-items: stretch;
+    text-align: left;
+    border-radius: 28px;
+  }
+  .why-bento .why::before { display: none; }
+  .why-bento .why__text { align-items: flex-start; }
+  .why-bento .why__text p { max-width: 420px; }
+
+  .why--stage { min-height: 520px; padding: 0; }
+  .why--stage .why__text { padding: clamp(28px, 3vw, 44px); gap: 14px; }
+  .why--stage .why__title { font-size: clamp(42px, 4.2vw, 64px); }
+  .why--stage p { font-size: 17px; }
+  .why__facts li { font-size: 12px; }
+
+  .why--award, .why--cafe { min-height: 250px; padding: 32px; }
+  .why-bento .why--award .pk, .why-bento .why--cafe .pk { --size: 190px; top: -34px; right: -28px; }
+  .why--award .why__title, .why--cafe .why__title { font-size: clamp(26px, 2.2vw, 32px); }
+  .why--award .why__text p, .why--cafe .why__text p { font-size: 16px; }
+
+  .why--ticket { --tear: 60px; padding: 0 32px 32px; min-height: 250px; }
+  .why--ticket .why__title { font-size: clamp(28px, 2.4vw, 34px); }
+  .why--ticket .why__text p { font-size: 16px; }
+  .why-bento .why--ticket .why__arr { bottom: 30px; right: 30px; }
+}
+@media (min-width: 1200px) {
+  .why-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "stage stage award award" "stage stage cafe free";
+  }
+  .why--stage { min-height: 600px; }
+  .why-bento .why--cafe .pk { --size: 160px; }
+  .why--ticket { padding: 0 26px 28px; }
+  .why--ticket .why__title { font-size: clamp(22px, 1.9vw, 30px); }
+  .why--ticket .why__text { padding-right: 48px; }
+  .why-bento .why--ticket .why__arr { bottom: 26px; right: 24px; }
+  .why--award .why__title, .why--cafe .why__title { font-size: clamp(24px, 2vw, 32px); }
+}
+
+@media (hover: hover) {
+  .why-bento .why:hover { transform: translateY(-6px); }
+  .why--stage:hover .why__pic img { transform: scale(1.04); }
+  .why--award:hover { box-shadow: inset 0 0 0 1px rgba(208,72,20,.5), 0 18px 40px -20px rgba(0,0,0,.6); background-color: #2A241F; }
+  .why--cafe:hover { box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); background-color: var(--text); }
+  .why--award:hover .pk, .why--cafe:hover .pk { transform: rotate(-5deg); }
+  .why--ticket:hover { transform: translateY(-6px) rotate(-1.2deg); background-color: var(--accent-hover); box-shadow: none; }
+  .why--ticket:hover .why__arr { background-color: var(--text); color: var(--accent); }
 }
 
 /* Поява при скролі: один раз, підйом 10px, 0.5s, крок 50ms (затримку ставить JS) */
