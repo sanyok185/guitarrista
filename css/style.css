@@ -600,7 +600,8 @@ section { scroll-margin-top: 0; }
 }
 .mmenu__head { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); }
 .mmenu__head img { height: 46px; width: auto; }
-.mmenu__nav { position: relative; display: flex; flex-direction: column; padding: 18px var(--gutter) 0; }
+.mmenu__nav { position: relative; display: flex; flex-direction: column; margin-top: auto; padding: 18px var(--gutter) 0; } /* притиснуто донизу, ближче до великого пальця */
+.mmenu__nav a:first-child { border-top: 1px solid rgba(252,248,236,.14); }
 .mmenu__nav a {
   display: flex; align-items: center;
   min-height: 58px;
@@ -615,7 +616,7 @@ section { scroll-margin-top: 0; }
 .mmenu.is-open .mmenu__nav a:nth-child(3) { transition-delay: 0s, .1s, .1s; }
 .mmenu.is-open .mmenu__nav a:nth-child(4) { transition-delay: 0s, .15s, .15s; }
 .mmenu.is-open .mmenu__nav a:nth-child(5) { transition-delay: 0s, .2s, .2s; }
-.mmenu__foot { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding: 32px var(--gutter) 28px; }
+.mmenu__foot { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 32px var(--gutter) 28px; }
 .mmenu__soc { display: flex; align-items: center; justify-content: center; gap: 28px; }
 .soc--text {
   width: auto; gap: 10px; min-height: 44px;
