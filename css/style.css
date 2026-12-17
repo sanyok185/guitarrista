@@ -124,9 +124,7 @@ section { scroll-margin-top: 0; }
 @media (hover: hover) {
   a:hover { color: var(--accent); }
   .btn--primary:hover { background: var(--accent-hover); color: var(--text); }
-  .btn--primary:hover .arr { transform: translateX(4px); }
   .btn--ghost:hover { background: var(--accent); color: var(--text); }
-  .btn--ghost:hover .arr, .btn--sm:hover .arr { transform: translate(2px, -2px); }
 }
 
 .circle-arr {
@@ -806,7 +804,6 @@ section { scroll-margin-top: 0; }
     .why:hover::before { opacity: 1; }
     .why:hover .pk { transform: rotate(-5deg); }
     .why--free:hover .why__arr { background-color: var(--accent); color: var(--text); }
-    .why--free:hover .why__arr svg { transform: translate(2px, -2px); }
   }
   .why--free:focus-visible .why__arr { background-color: var(--accent); color: var(--text); }
 
@@ -854,7 +851,6 @@ section { scroll-margin-top: 0; }
     .dir__row:hover .dir__name { transform: translateX(16px); }
     .dir__row:hover .dir__pic { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
     .dir__row:hover .dir__arr { background-color: var(--accent); color: var(--text); }
-    .dir__row:hover .dir__arr svg { transform: translate(2px, -2px); }
   }
   .dir__row:focus-visible { outline-offset: -2px; }
   .dir__row:focus-visible .dir__arr { background-color: var(--accent); color: var(--text); }
@@ -1121,7 +1117,7 @@ mark.todo {
   padding: 0;
 }
 .why__pic { position: absolute; inset: 0; z-index: -1; margin: 0; }
-.why__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; transition: transform .5s var(--ease); }
+.why__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform .5s var(--ease); }
 .why__pic::after {
   content: "";
   position: absolute; inset: 0;
