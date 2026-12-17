@@ -1117,7 +1117,7 @@ mark.todo {
   padding: 0;
 }
 .why__pic { position: absolute; inset: 0; z-index: -1; margin: 0; }
-.why__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform .5s var(--ease); }
+.why__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .5s var(--ease); }
 .why__pic::after {
   content: "";
   position: absolute; inset: 0;
