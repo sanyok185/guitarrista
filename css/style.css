@@ -741,7 +741,7 @@ section { scroll-margin-top: 0; }
     gap: 28px;
     width: calc(var(--px-hero) + clamp(516px, 46vw, 662px));
     max-width: 100%;
-    padding: 40px 40px clamp(64px, 7vh, 96px) var(--px-hero);
+    padding: 40px 40px calc(clamp(64px, 7vh, 96px) + 20svh) var(--px-hero); /* контент піднято на 20% висоти екрана */
   }
   .hero__title { font-size: clamp(48px, 4.72vw, 68px); }
   .hero__text { max-width: 600px; font-size: clamp(17px, 1.32vw, 19px); }
