@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Guitarrista — меню, телефон</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCF8EC}
+a{color:#FCF8EC;text-decoration:none}
+.grain{background-image:url(../assets/img/grain.png);background-size:256px 256px}
+.mi{transition:color .2s}.mi:hover{color:#D04814}
+.mi .arr{transition:transform .2s}.mi:hover .arr{transform:translateX(4px)}
+.eq-cta{transition:background .2s}.eq-cta:hover{background:#B83C0E}
+.soc{transition:color .2s}.soc:hover{color:#D04814}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 390px; height: 844px; padding: 8px; background: #FCF8EC; font-family: 'Manrope', system-ui, sans-serif">
+  <section style="position: relative; overflow: hidden; height: 100%; border-radius: 24px; background: #1F1B17; color: #FCF8EC; display: flex; flex-direction: column">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+
+    <header style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px">
+      <a href="#" aria-label="Guitarrista music school, на головну" style="display: block; line-height: 0"><img src="../assets/img/logo.svg" alt="Guitarrista music school" style="height: 46px; width: auto"></a>
+      <button aria-label="Закрити меню" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; background: #D04814; color: #FCF8EC; border: 0; border-radius: 999px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </header>
+
+    <nav aria-label="Головне меню" style="position: relative; display: flex; flex-direction: column; padding: 18px 20px 0">
+      <a class="mi" href="#why" style="display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid rgba(252,248,236,0.14); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase">Чому ми</a>
+      <a class="mi" href="#directions" style="display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid rgba(252,248,236,0.14); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase">Напрямки</a>
+      <a class="mi" href="#reviews" style="display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid rgba(252,248,236,0.14); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase">Відгуки</a>
+      <a class="mi" href="#faq" style="display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid rgba(252,248,236,0.14); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase">Питання</a>
+      <a class="mi" href="#contacts" style="display: flex; align-items: center; justify-content: space-between; min-height: 58px; border-bottom: 1px solid rgba(252,248,236,0.14); font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase">Контакти</a>
+    </nav>
+
+    <div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding: 0 20px 28px">
+      <a class="eq-cta" href="#" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 16px; background: #D04814; color: #FCF8EC; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; text-transform: uppercase">Записатися на безкоштовний урок<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 28px">
+        <a class="soc" href="https://www.instagram.com/guitarrista_school/" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a>
+        <a class="soc" href="#" style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15Z"></path></svg>Facebook</a>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

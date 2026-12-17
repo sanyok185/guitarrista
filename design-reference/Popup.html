@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Попап запису</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Manrope:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat+Alternates:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCF8EC}
+a{color:#FCF8EC;text-decoration:none}
+.bgphoto{background-image:url(../assets/img/hero-stage.jpg);background-size:cover;background-position:0% 35%}
+.grain{background-image:url(../assets/img/grain.png);background-size:256px 256px}
+.modal-open{display:flex}
+.modal-x{color:#FCF8EC}
+.fld::placeholder{color:rgba(252,248,236,.38)}
+select.fld:invalid{color:rgba(252,248,236,.38)}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #1F1B17">
+  <div class="bgphoto" aria-hidden="true" style="position: absolute; inset: 0; filter: blur(2px)"></div>
+<div class="modal-open" role="dialog" aria-modal="true" aria-labelledby="cta-title" style="position: absolute; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 24px; font-family: 'Manrope', system-ui, sans-serif">
+  <a href="#" class="modal-bg" aria-label="Закрити" style="position: absolute; inset: 0; background: rgba(14,11,9,0.72); backdrop-filter: blur(6px)"></a>
+  <div class="modal-card" style="position: relative; overflow: hidden; box-sizing: border-box; width: 100%; max-width: 520px; padding: 48px 44px 44px; border-radius: 28px; background: #1F1B17; color: #FCF8EC; border: 1px solid rgba(208,72,20,0.35); box-shadow: 0 40px 100px -30px rgba(0,0,0,0.8)">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <a href="#" class="modal-x" aria-label="Закрити" style="position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(252,248,236,0.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 18px; height: 18px"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <h2 id="cta-title" style="position: relative; margin: 0 48px 12px 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; text-transform: uppercase">Запис на безкоштовний&nbsp;урок</h2>
+    <p style="position: relative; margin: 0 0 32px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Залиште контакти, і адміністратор зателефонує, щоб підібрати зручний&nbsp;час.</p>
+    <form action="#" onsubmit="return false" style="position: relative; display: flex; flex-direction: column; gap: 18px">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Ім’я<input class="fld" type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Телефон<input class="fld" type="tel" name="phone" autocomplete="tel" placeholder="+380 __ ___ __ __" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Бажаний напрям<span style="position: relative; display: block"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px">
+        <option value="" disabled selected>Оберіть інструмент</option>
+        <option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option>
+      </select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span></label>
+      <button type="submit" class="eq-cta" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 60px; border: 0; border-radius: 999px; background: #D04814; color: #FCF8EC; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Записатися<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

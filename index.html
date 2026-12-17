@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitarrista music school — музична школа в Рівному</title>
+<meta name="description" content="Музична школа в Рівному. Гітара, барабани, фортепіано, укулеле і вокал. Індивідуально, у групі або онлайн. Перший урок безкоштовно.">
+<meta name="theme-color" content="#1F1B17">
+<meta property="og:title" content="Guitarrista music school — від перших нот до сольних виступів">
+<meta property="og:description" content="Музична школа в Рівному. Перший урок безкоштовно.">
+<meta property="og:image" content="assets/img/hero-stage.jpg">
+<meta property="og:locale" content="uk_UA">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Manrope:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Спрайт іконок -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></g></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 64 64"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти до&nbsp;вмісту</a>
+
+<div class="page" id="top">
+<div class="canvas">
+  <div class="grain grain--canvas" aria-hidden="true"></div>
+
+  <!-- ============ Перший екран ============ -->
+  <section class="hero">
+    <div class="hero__photo" role="img" aria-label="Учень школи грає на електрогітарі на сцені в диму та світлі прожекторів"></div>
+    <div class="hero__shade hero__shade--x" aria-hidden="true"></div>
+    <div class="hero__shade hero__shade--y" aria-hidden="true"></div>
+    <div class="smoke smoke--hero" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="header">
+      <a class="header__logo" href="#top" aria-label="Guitarrista music school, на головну"><img src="assets/img/logo.svg" alt="Guitarrista music school" width="162" height="58"></a>
+      <nav class="header__nav" aria-label="Головне меню">
+        <a href="#why">Чому ми</a>
+        <a href="#directions">Напрямки</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="header__side">
+        <a class="soc" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a class="soc" href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+        <a class="neon" href="#cta" data-cta>Записатися</a>
+      </div>
+      <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="hero__body" id="main">
+      <h1 class="hero__title">Від&nbsp;перших нот<br>до&nbsp;сольних&nbsp;виступів</h1>
+      <p class="hero__text">Музична школа в&nbsp;Рівному. Вчимо грати на&nbsp;гітарі, барабанах, фортепіано, укулеле і&nbsp;співати. Займаємося індивідуально, у&nbsp;групі або&nbsp;онлайн.</p>
+      <a class="btn btn--primary hero__cta" href="#cta" data-cta>Записатися на&nbsp;безкоштовний урок<svg class="arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ Чому ми ============ -->
+  <section class="why-section" id="why" aria-labelledby="why-title">
+    <div class="smoke smoke--why" aria-hidden="true"></div>
+    <h2 class="h2 why-section__title" id="why-title">Чому обирають&nbsp;Guitarrista</h2>
+    <ul class="why-grid">
+      <li class="why">
+        <div class="pk" aria-hidden="true" style="--rot:-8deg">
+          <svg class="pk__shape"><use href="#i-pick"/></svg>
+          <svg class="pk__icon" viewBox="0 0 24 24"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5"/><circle cx="16" cy="7" r="5"/></svg>
+        </div>
+        <div class="why__text">
+          <h3 class="why__title">Справжня сцена</h3>
+          <p>Учні виступають на&nbsp;концертах, беруть участь у&nbsp;конкурсах і&nbsp;отримують сценічний&nbsp;досвід.</p>
+        </div>
+      </li>
+      <li class="why">
+        <div class="pk" aria-hidden="true" style="--rot:6deg">
+          <svg class="pk__shape"><use href="#i-pick"/></svg>
+          <svg class="pk__icon" viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg>
+        </div>
+        <div class="why__text">
+          <h3 class="why__title">Підхід до&nbsp;кожного</h3>
+          <p>Індивідуальні методики, дружня атмосфера й&nbsp;підтримка на&nbsp;кожному&nbsp;кроці.</p>
+        </div>
+      </li>
+      <li class="why">
+        <div class="pk" aria-hidden="true" style="--rot:-4deg">
+          <svg class="pk__shape"><use href="#i-pick"/></svg>
+          <svg class="pk__icon" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+        </div>
+        <div class="why__text">
+          <h3 class="why__title">Нагороди за&nbsp;досягнення</h3>
+          <p>Сертифікати й&nbsp;бонуси мотивують рости, тож навчання стає&nbsp;захопливим.</p>
+        </div>
+      </li>
+      <li class="why">
+        <div class="pk" aria-hidden="true" style="--rot:9deg">
+          <svg class="pk__shape"><use href="#i-pick"/></svg>
+          <svg class="pk__icon" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+        </div>
+        <div class="why__text">
+          <h3 class="why__title">Кав’ярня для&nbsp;батьків</h3>
+          <p>Поки дитина на&nbsp;уроці, можна випити кави, перекусити й&nbsp;спокійно&nbsp;зачекати.</p>
+        </div>
+      </li>
+      <li class="why">
+        <div class="pk" aria-hidden="true" style="--rot:-6deg">
+          <svg class="pk__shape"><use href="#i-pick"/></svg>
+          <svg class="pk__icon" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="why__text">
+          <h3 class="why__title">У&nbsp;центрі&nbsp;Рівного</h3>
+          <p>Легко дістатися з&nbsp;будь-якої частини&nbsp;міста.</p>
+        </div>
+      </li>
+      <li class="why-li">
+        <a class="why why--free" href="#cta" data-cta>
+          <div class="pk" aria-hidden="true" style="--rot:4deg">
+            <svg class="pk__shape"><use href="#i-pick"/></svg>
+            <svg class="pk__icon" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg>
+          </div>
+          <div class="why__text">
+            <h3 class="why__title">Перший урок&nbsp;безкоштовно</h3>
+            <p>Спробуйте без ризику й&nbsp;зайвих сумнівів, а&nbsp;далі вирішуйте&nbsp;самі.</p>
+          </div>
+          <span class="circle-arr why__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Напрямки ============ -->
+  <section class="section dirs" id="directions" aria-labelledby="dir-title">
+    <div class="section-head">
+      <h2 class="h2" id="dir-title">Напрямки навчання</h2>
+      <p class="section-head__text">Займаємося індивідуально, у&nbsp;групі або онлайн. Оберіть інструмент, а&nbsp;програму підберемо під&nbsp;вас.</p>
+    </div>
+    <ul class="dir-list">
+      <li class="dir">
+        <a class="dir__row" href="#cta" data-cta data-direction="Гітара">
+          <img class="dir__pic" src="assets/img/dir-guitar.jpg" alt="Викладач грає на електрогітарі на сцені" style="--r:-5deg" width="420" height="525" loading="lazy">
+          <span class="dir__text">
+            <span class="dir__name">Гітара</span>
+            <span class="dir__desc">Акустика, класика чи&nbsp;електро. Від&nbsp;перших акордів до&nbsp;власних&nbsp;соло.</span>
+          </span>
+          <span class="circle-arr dir__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li class="dir">
+        <a class="dir__row" href="#cta" data-cta data-direction="Барабани">
+          <img class="dir__pic" src="assets/img/dir-drums.jpg" alt="Учениця грає на барабанах" style="--r:4deg" width="420" height="525" loading="lazy">
+          <span class="dir__text">
+            <span class="dir__name">Барабани</span>
+            <span class="dir__desc">Ритм, координація і&nbsp;грув. Граємо під&nbsp;улюблені&nbsp;треки.</span>
+          </span>
+          <span class="circle-arr dir__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li class="dir">
+        <a class="dir__row" href="#cta" data-cta data-direction="Фортепіано">
+          <img class="dir__pic" src="assets/img/dir-piano.jpg" alt="Учень грає на клавішних" style="--r:-3deg" width="420" height="525" loading="lazy">
+          <span class="dir__text">
+            <span class="dir__name">Фортепіано</span>
+            <span class="dir__desc">Ноти, техніка й&nbsp;улюблені мелодії: від&nbsp;класики до&nbsp;сучасних&nbsp;хітів.</span>
+          </span>
+          <span class="circle-arr dir__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li class="dir">
+        <a class="dir__row" href="#cta" data-cta data-direction="Укулеле">
+          <img class="dir__pic" src="assets/img/dir-ukulele.jpg" alt="Руки грають на укулеле" style="--r:5deg" width="420" height="525" loading="lazy">
+          <span class="dir__text">
+            <span class="dir__name">Укулеле</span>
+            <span class="dir__desc">Легкий старт у&nbsp;музиці: прості акорди й&nbsp;улюблені&nbsp;пісні.</span>
+          </span>
+          <span class="circle-arr dir__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+      <li class="dir">
+        <a class="dir__row" href="#cta" data-cta data-direction="Вокал">
+          <img class="dir__pic" src="assets/img/dir-vocal.jpg" alt="Співачка виступає на сцені з гуртом" style="--r:-4deg" width="420" height="525" loading="lazy">
+          <span class="dir__text">
+            <span class="dir__name">Вокал</span>
+            <span class="dir__desc">Дихання, сила голосу й&nbsp;упевненість на&nbsp;сцені.</span>
+          </span>
+          <span class="circle-arr dir__arr" aria-hidden="true"><svg class="arr"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Відгуки ============ -->
+  <section class="section reviews" id="reviews" aria-labelledby="rev-title">
+    <div class="section-head reviews__head">
+      <h2 class="h2" id="rev-title">Що&nbsp;кажуть про&nbsp;нас</h2>
+      <div class="reviews__meta">
+        <div class="rating">
+          <span class="rating__num">4,9</span>
+          <span class="rating__side">
+            <span class="stars stars--lg" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <span class="rating__caption">середня оцінка в&nbsp;Google, 160&nbsp;відгуків</span>
+          </span>
+        </div>
+        <a class="btn btn--ghost reviews__all reviews__all--desk" href="https://share.google/HA6qsfdwjoIWkf941" target="_blank" rel="noopener">Усі відгуки<svg class="arr" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+    </div>
+    <ul class="rev-list" aria-label="Відгуки з Google">
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Дуже класна музична школа! Чудовий викладацький склад, підхід до&nbsp;учнів і&nbsp;головне — дитина не&nbsp;втратила бажання за&nbsp;кілька місяців і&nbsp;навчилася дуже швидко грати!&nbsp;Дякую!»</p>
+        <span class="rev__author"><span class="rev__name">Oksana Brant</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Моя донька була на&nbsp;першому пробному занятті, їй&nbsp;дуже сподобалося, казала, викладачка на&nbsp;всі 100, в&nbsp;неї море позитивних&nbsp;емоцій.»</p>
+        <span class="rev__author"><span class="rev__name">Людмила Антонюк</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Була тільки на&nbsp;пробному уроці з&nbsp;акустичної гітари, все чудово, конект з&nbsp;вчителем, відчувається комфорт у&nbsp;команді навіть за&nbsp;малий проміжок мого перебування у&nbsp;вас.»</p>
+        <span class="rev__author"><span class="rev__name">Mil</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Сподобалось все, особливо що&nbsp;викладачі вокалу знайомі з&nbsp;усіма жанрами і&nbsp;підтримують вивчити будь-який вибір учня, і&nbsp;я справді прогресую в&nbsp;вокалі.»</p>
+        <span class="rev__author"><span class="rev__name">Яна Рудович</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Захоплююче заняття, знайдуть підхід до&nbsp;кожного, доступно і&nbsp;зрозуміло навчатимуть чути, відчувати, відтворювати, у&nbsp;легкій приємній творчій&nbsp;атмосфері!»</p>
+        <span class="rev__author"><span class="rev__name">Марія</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+      <li class="rev">
+        <span class="stars" role="img" aria-label="5 зірок з 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+        <p class="rev__text">«Все дуже сподобалося. Викладачі вічливі, привітні, готові допомогти. 5&nbsp;зірочок тут мало, я би поставила&nbsp;100/5.»</p>
+        <span class="rev__author"><span class="rev__name">Таня Кравчук</span><span class="rev__src">Відгук у&nbsp;Google</span></span>
+      </li>
+    </ul>
+    <a class="btn btn--ghost reviews__all reviews__all--mob" href="https://share.google/HA6qsfdwjoIWkf941" target="_blank" rel="noopener">Усі відгуки в&nbsp;Google<svg class="arr" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+  </section>
+
+  <!-- ============ Банер ============ -->
+  <section class="section free" aria-labelledby="free-title">
+    <div class="free__box">
+      <svg class="free__bg free__bg--desk" aria-hidden="true" viewBox="0 0 1268 510" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#FCF8EC" stroke-opacity="0.12" stroke-width="1.5"><path d="M-20 330 C180 230 330 430 634 340 S1060 220 1300 280"/><path d="M-20 346 C180 230 330 430 634 356 S1060 220 1300 296"/><path d="M-20 362 C180 230 330 430 634 372 S1060 220 1300 312"/><path d="M-20 378 C180 230 330 430 634 388 S1060 220 1300 328"/><path d="M-20 394 C180 230 330 430 634 404 S1060 220 1300 344"/></g><g transform="translate(70 250) rotate(-8) scale(3.0)" stroke="#D04814" stroke-opacity="0.75" fill="#D04814" fill-opacity="0.75" stroke-width="0.93" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(190 330) rotate(6) scale(2.8)" stroke="#D04814" stroke-opacity="0.7" fill="#D04814" fill-opacity="0.7" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g><g transform="translate(1050 250) rotate(-4) scale(3.2)" stroke="#D04814" stroke-opacity="0.8" fill="#D04814" fill-opacity="0.8" stroke-width="0.87" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><path d="M21 6 9 9.5"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(1160 190) rotate(10) scale(2.8)" stroke="#D04814" stroke-opacity="0.7" fill="#D04814" fill-opacity="0.7" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></g><g transform="translate(150 70) rotate(-14) scale(2.0)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></g><g transform="translate(1130 390) rotate(-12) scale(2.0)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g><g transform="translate(1180 40) rotate(12) scale(1.7)" stroke="#FCF8EC" stroke-opacity="0.14" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(60 420) rotate(-6) scale(1.7)" stroke="#FCF8EC" stroke-opacity="0.14" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><path d="M21 6 9 9.5"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g></svg>
+      <svg class="free__bg free__bg--mob" aria-hidden="true" viewBox="0 0 350 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#FCF8EC" stroke-opacity="0.12" stroke-width="1.2"><path d="M-20 420 C80 370 160 470 180 430 S300 360 380 400"/><path d="M-20 430 C80 370 160 470 180 440 S300 360 380 410"/><path d="M-20 440 C80 370 160 470 180 450 S300 360 380 420"/><path d="M-20 450 C80 370 160 470 180 460 S300 360 380 430"/><path d="M-20 460 C80 370 160 470 180 470 S300 360 380 440"/></g><g transform="translate(20 370) rotate(-8) scale(1.8)" stroke="#D04814" stroke-opacity="0.75" fill="#D04814" fill-opacity="0.75" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(280 350) rotate(8) scale(1.7)" stroke="#D04814" stroke-opacity="0.7" fill="#D04814" fill-opacity="0.7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g><g transform="translate(300 30) rotate(10) scale(1.3)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></g><g transform="translate(20 30) rotate(-12) scale(1.2)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g></svg>
+      <div class="free__content">
+        <h2 class="free__title" id="free-title">Сумніваєтесь, чи&nbsp;підійде вам наша&nbsp;школа?</h2>
+        <p class="free__text">Запишіться на&nbsp;безкоштовний ознайомчий урок: побачите школу, дізнаєтесь, як&nbsp;побудовані заняття, і&nbsp;відчуєте нашу&nbsp;атмосферу.</p>
+        <a class="btn btn--primary free__cta" href="#cta" data-cta>Записатися на&nbsp;безкоштовний урок<svg class="arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Часті питання ============ -->
+  <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+    <h2 class="h2 faq-section__title" id="faq-title">Часті&nbsp;питання</h2>
+    <div class="faq-section__aside">
+      <p>Не&nbsp;знайшли відповідь? Напишіть нам в&nbsp;Instagram, і&nbsp;ми&nbsp;відповімо.</p>
+      <a class="btn btn--ghost" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener">Написати в&nbsp;Instagram<svg class="arr" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary><span class="faq__q">Як&nbsp;проходить перший безкоштовний&nbsp;урок?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>Це&nbsp;знайомство: ви побачите школу, познайомитеся з&nbsp;викладачем і&nbsp;спробуєте інструмент. Викладач оцінить рівень і&nbsp;разом з&nbsp;вами підбере напрям та&nbsp;формат&nbsp;занять.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="faq__q">Як&nbsp;побудоване&nbsp;навчання?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>Ми&nbsp;структуруємо матеріал так, щоб він був зрозумілим і&nbsp;давав результат якнайшвидше. Займаємося індивідуально або в&nbsp;групі, а&nbsp;між уроками учні закріплюють матеріал&nbsp;самостійно.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="faq__q">Чи&nbsp;можна займатися&nbsp;онлайн?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>Так. Проводимо індивідуальні онлайн-уроки гри на&nbsp;гітарі для&nbsp;будь-якого рівня, у&nbsp;зручний для&nbsp;вас&nbsp;час.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="faq__q">Чи&nbsp;будуть у&nbsp;дитини&nbsp;виступи?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>Так, сцена — частина навчання. Учні грають на&nbsp;шкільних концертах, виступають у&nbsp;гуртах і&nbsp;беруть участь у&nbsp;конкурсах, зокрема в&nbsp;Буковелі та&nbsp;Карпатах.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="faq__q">Що&nbsp;робити батькам під&nbsp;час&nbsp;уроку?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>У&nbsp;школі є кав’ярня: поки дитина на&nbsp;занятті, можна випити кави, перекусити й&nbsp;спокійно&nbsp;зачекати.</p>
+      </details>
+      <details class="faq">
+        <summary><span class="faq__q">Чи&nbsp;можна вчитися&nbsp;самостійно?</span><span class="circle-arr faq__ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+        <p>Так, і&nbsp;ми&nbsp;це&nbsp;підтримуємо. Викладач дасть матеріали й&nbsp;завдання для&nbsp;практики вдома, щоб прогрес не&nbsp;зупинявся між&nbsp;уроками.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ Контакти ============ -->
+  <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+    <h2 class="h2 contacts__title" id="contacts-title">Контакти</h2>
+    <div class="contacts__grid">
+      <div class="map">
+        <svg class="map__img" role="img" aria-label="Схема розташування школи: вул. Соборна, 56, Рівне" viewBox="0 0 620 580" preserveAspectRatio="xMidYMid slice"><rect width="620" height="580" fill="#191612"/><rect x="455" y="360" width="120" height="90" rx="14" fill="#262a1f"/><rect x="70" y="150" width="90" height="70" rx="12" fill="#262a1f"/><path d="M-30 560 C80 500 150 540 210 470 C260 410 230 360 250 300 C270 200 200 120 260 -20" stroke="#263130" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M-20 120 L640 70" stroke="#3a322a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-20 330 C160 300 380 330 640 260" stroke="#3a322a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M120 -20 L180 600" stroke="#332c25" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M300 -20 C310 200 290 380 300 600" stroke="#3a322a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-20 470 L640 520" stroke="#2e2822" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M420 -20 L460 600" stroke="#2e2822" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-20 220 L640 180" stroke="#2e2822" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M540 -20 L520 600" stroke="#2e2822" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M40 -20 L70 600" stroke="#29241f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-20 40 L640 10" stroke="#29241f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200 140 L470 120" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M360 200 L380 470" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-20 400 L640 420" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M480 230 L620 330" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><text x="312" y="140" font-family="Manrope, sans-serif" font-size="12" fill="#8a8076" letter-spacing="0.5" transform="rotate(88 312 140)">вул. Соборна</text><text x="215" y="500" font-family="Manrope, sans-serif" font-size="12" fill="#5e7470" letter-spacing="0.5" transform="rotate(-50 215 500)">р. Устя</text><g transform="translate(300 300)"><circle r="46" fill="#D04814" fill-opacity="0.18" class="pulse"/><circle r="22" fill="#D04814" fill-opacity="0.25"/><path d="M0 -4C0 -4 -21 -25 -21 -41a21 21 0 0 1 42 0c0 16-21 37-21 37Z" fill="#D04814"/><circle cy="-41" r="8" fill="#FCF8EC"/></g></svg>
+        <div class="map__bar">
+          <span class="map__addr"><span class="map__street">вул. Соборна, 56</span><span class="map__city">Рівне, центр міста</span></span>
+          <a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2056%2C%20%D0%A0%D1%96%D0%B2%D0%BD%D0%B5" target="_blank" rel="noopener">Маршрут<svg class="arr" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <div class="contacts__side">
+        <div class="form-card">
+          <h3 class="form-card__title">Запис на безкоштовний&nbsp;урок</h3>
+          <p class="form-card__text">Залиште контакти, і&nbsp;адміністратор зателефонує, щоб підібрати зручний&nbsp;час.</p>
+          <form class="lead-form" novalidate>
+            <label class="fld-wrap">Ім’я<input class="fld" type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися" required maxlength="80"></label>
+            <label class="fld-wrap">Телефон<input class="fld" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required maxlength="20"></label>
+            <label class="fld-wrap">Бажаний напрям<span class="sel">
+              <select class="fld" name="direction" required>
+                <option value="" disabled selected>Оберіть інструмент</option>
+                <option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не&nbsp;визначилися</option>
+              </select><svg class="sel__chev" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary btn--submit" type="submit">Записатися<svg class="arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </form>
+        </div>
+        <div class="soc-pills">
+          <a class="soc-pill" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+          <a class="soc-pill" href="#"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a class="footer__logo" href="#top" aria-label="Guitarrista music school, на початок"><img src="assets/img/logo.svg" alt="Guitarrista music school" width="129" height="46" loading="lazy"></a>
+      <nav class="footer__nav" aria-label="Меню у футері">
+        <a href="#why">Чому ми</a><a href="#directions">Напрямки</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a>
+      </nav>
+      <span class="footer__soc">
+        <a class="soc" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a class="soc" href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+      </span>
+      <p class="footer__copy">© 2026 Guitarrista music school, Рівне</p>
+    </footer>
+  </section>
+</div>
+</div>
+
+<!-- ============ Мобільне меню ============ -->
+<div class="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="mmenu__panel">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="mmenu__head">
+      <a href="#top" aria-label="Guitarrista music school, на головну" data-menu-close><img src="assets/img/logo.svg" alt="Guitarrista music school" width="129" height="46"></a>
+      <button class="burger burger--close" type="button" aria-label="Закрити меню" data-menu-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="mmenu__nav" aria-label="Головне меню">
+      <a href="#why" data-menu-close>Чому ми</a>
+      <a href="#directions" data-menu-close>Напрямки</a>
+      <a href="#reviews" data-menu-close>Відгуки</a>
+      <a href="#faq" data-menu-close>Питання</a>
+      <a href="#contacts" data-menu-close>Контакти</a>
+    </nav>
+    <div class="mmenu__foot">
+      <a class="btn btn--primary" href="#cta" data-cta data-menu-close>Записатися на&nbsp;безкоштовний урок<svg class="arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <div class="mmenu__soc">
+        <a class="soc soc--text" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+        <a class="soc soc--text" href="#"><svg aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Попап запису ============ -->
+<div class="modal" id="cta" role="dialog" aria-modal="true" aria-labelledby="cta-title" hidden>
+  <div class="modal__bg" data-modal-close></div>
+  <div class="modal__card">
+    <div class="grain" aria-hidden="true"></div>
+    <button class="modal__x" type="button" aria-label="Закрити" data-modal-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="modal__title" id="cta-title">Запис на безкоштовний&nbsp;урок</h2>
+    <p class="modal__text">Залиште контакти, і&nbsp;адміністратор зателефонує, щоб підібрати зручний&nbsp;час.</p>
+    <form class="lead-form" novalidate>
+      <label class="fld-wrap">Ім’я<input class="fld" type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися" required maxlength="80"></label>
+      <label class="fld-wrap">Телефон<input class="fld" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required maxlength="20"></label>
+      <label class="fld-wrap">Бажаний напрям<span class="sel">
+        <select class="fld" name="direction" required>
+          <option value="" disabled selected>Оберіть інструмент</option>
+          <option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не&nbsp;визначилися</option>
+        </select><svg class="sel__chev" aria-hidden="true"><use href="#i-chevron"/></svg></span></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn--primary btn--submit" type="submit">Записатися<svg class="arr" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

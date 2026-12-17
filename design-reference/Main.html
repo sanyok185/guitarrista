@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Guitarrista — головний екран</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Manrope:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat+Alternates:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCF8EC}
+a{color:#FCF8EC;text-decoration:none}a:hover{color:#D04814}
+.bgphoto{background-image:url(../assets/img/hero-stage.jpg);background-size:cover;background-position:0% 35%}
+.grain{background-image:url(../assets/img/grain.png);background-size:256px 256px}
+.cta:hover{background:#B83C0E;color:#FCF8EC}
+.ghost:hover{border-color:#FCF8EC;color:#FCF8EC}
+.soc{transition:color .2s}.soc:hover{color:#D04814}
+.neon{transition:box-shadow .2s,text-shadow .2s}.neon:hover{color:#FCF8EC;box-shadow:0 0 6px #D04814,0 0 22px rgba(208,72,20,.85),inset 0 0 12px rgba(208,72,20,.6);text-shadow:0 0 10px #FF8A50}
+.hnote{animation:hnote 3.2s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes hnote{0%,100%{transform:translateY(0) rotate(-28deg)}50%{transform:translateY(-3px) rotate(-20deg)}}
+.pick-cta{transition:background .2s}.pick-cta:hover{background:#B83C0E;color:#FCF8EC}.pick-cta:hover .pick{animation:pickspin .7s cubic-bezier(.3,.7,.3,1) 1}
+@keyframes pickspin{from{transform:perspective(200px) rotateY(0)}to{transform:perspective(200px) rotateY(360deg)}}
+.eq-cta{transition:background .2s}.eq-cta:hover{background:#B83C0E;color:#FCF8EC}
+.eq-cta .arr{transition:transform .2s}.eq-cta:hover .arr{transform:translateX(4px)}
+.why{position:relative;border-radius:28px;transform:translateY(0);transition:transform .7s cubic-bezier(.25,.8,.25,1), background-color .7s ease, box-shadow .7s ease;cursor:default;will-change:transform}
+.why::before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(60% 50% at 50% 22%, rgba(208,72,20,.22), transparent 70%);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.why:hover{transform:translateY(-6px);background-color:rgba(252,248,236,.04);box-shadow:inset 0 0 0 1px rgba(208,72,20,.35),0 18px 40px -20px rgba(0,0,0,.6)}
+.why:hover::before{opacity:1}
+.why .pk{transform:rotate(0deg);transition:transform 1.1s cubic-bezier(.45,0,.25,1);will-change:transform}
+.why:hover .pk{transform:rotate(-5deg)}
+.smoke{background-image:url(../assets/img/smoke.png);background-size:100% 100%;background-repeat:no-repeat}
+.why-arr{color:#D04814;transition:background-color .5s ease,color .5s ease}
+.why-arr .arr{transition:transform .5s cubic-bezier(.25,.8,.25,1)}
+.why:hover .why-arr,.why-go:hover .why-arr{background-color:#D04814;color:#FCF8EC}
+.why:hover .why-arr .arr{transform:translate(2px,-2px)}
+.dir-row,.dir-row:hover{color:#FCF8EC}
+.dir-name{display:inline-block;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+.dir:hover .dir-name{transform:translateX(16px)}
+.dir-arr{color:#D04814;transition:background-color .5s ease,color .5s ease}
+.dir-arr svg{transition:transform .5s cubic-bezier(.25,.8,.25,1)}
+.dir:hover .dir-arr{background-color:#D04814;color:#FCF8EC}
+.dir:hover .dir-arr svg{transform:translate(2px,-2px)}
+.dir-pic{opacity:0;transform:translate(-50%,-46%) rotate(0deg) scale(.88);transition:opacity .5s ease,transform .7s cubic-bezier(.25,.8,.25,1);box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+.dir:hover .dir-pic{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}
+.modal{display:none}
+.modal:target{display:flex;animation:mFade .4s ease both}
+.modal:target .modal-card{animation:mUp .55s cubic-bezier(.25,.8,.25,1) both}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mUp{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.modal-x{color:#FCF8EC;transition:background-color .4s ease,border-color .4s ease}
+.modal-x:hover{color:#FCF8EC;background-color:#D04814;border-color:#D04814}
+.fld{transition:border-color .3s ease,background-color .3s ease}
+.fld::placeholder{color:rgba(252,248,236,.38)}
+.fld:focus{border-color:#D04814;background-color:rgba(252,248,236,.08)}
+select.fld:invalid{color:rgba(252,248,236,.38)}
+select.fld option{color:#1F1B17}
+.tg{position:absolute;top:0;left:0;width:0;height:0}
+.modal:has(.tg:target){display:flex;animation:mFade .4s ease both}
+.modal:has(.tg:target) .modal-card{animation:mUp .55s cubic-bezier(.25,.8,.25,1) both}
+.sel{display:none}.sel-def{display:block}
+.modal:has(#cta-guitar:target) .sel-def{display:none}.modal:has(#cta-guitar:target) .sel-guitar{display:block}
+.modal:has(#cta-drums:target) .sel-def{display:none}.modal:has(#cta-drums:target) .sel-drums{display:block}
+.modal:has(#cta-piano:target) .sel-def{display:none}.modal:has(#cta-piano:target) .sel-piano{display:block}
+.modal:has(#cta-ukulele:target) .sel-def{display:none}.modal:has(#cta-ukulele:target) .sel-ukulele{display:block}
+.modal:has(#cta-vocal:target) .sel-def{display:none}.modal:has(#cta-vocal:target) .sel-vocal{display:block}
+.rev{transition:transform .7s cubic-bezier(.25,.8,.25,1),border-color .7s ease}
+.rev:hover{transform:translateY(-6px);border-color:rgba(208,72,20,.45)}
+.ghost-go,.ghost-go:hover{color:#FCF8EC}
+.ghost-go{transition:background-color .5s ease}
+.ghost-go:hover{background-color:#D04814}
+.faq summary::-webkit-details-marker{display:none}
+.faq-ic{color:#D04814;transition:transform .5s cubic-bezier(.25,.8,.25,1),background-color .4s ease,color .4s ease}
+.faq[open] .faq-ic{transform:rotate(45deg);background-color:#D04814;color:#FCF8EC}
+.faq summary:hover .faq-ic{background-color:#D04814;color:#FCF8EC}
+.faq[open] p{animation:faqIn .5s ease both}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cl,.cl:hover{color:#FCF8EC}
+.cl{background-image:linear-gradient(#D04814,#D04814);background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .6s cubic-bezier(.25,.8,.25,1)}
+.cl:hover{background-size:100% 2px}
+.soc-pill,.soc-pill:hover{color:#FCF8EC}
+.soc-pill{transition:background-color .5s ease,border-color .5s ease}
+.soc-pill:hover{background-color:#D04814;border-color:#D04814}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.gmap{filter:invert(92%) hue-rotate(180deg) saturate(.35) sepia(.35) brightness(.85) contrast(.95)}
+.pulse-ring{animation:pring 2.4s ease-out infinite}
+@keyframes pring{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.fl{color:#FCF8EC;transition:color .3s ease}.fl:hover{color:#D04814}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 14px; background: #FCF8EC; font-family: 'Manrope', system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <section style="position: relative; overflow: hidden; border-radius: 32px 32px 0 0; background: #1F1B17; color: #FCF8EC; min-height: 872px; display: flex; flex-direction: column">
+    <div class="bgphoto" role="img" aria-label="Учень школи грає на електрогітарі на сцені в диму та світлі прожекторів" style="position: absolute; top: 0; bottom: 0; right: 0; width: 72%"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #1F1B17 0%, #1F1B17 26%, rgba(31,27,23,0.86) 36%, rgba(31,27,23,0.7) 46%, rgba(31,27,23,0.42) 56%, rgba(31,27,23,0.16) 68%, rgba(31,27,23,0.06) 80%, rgba(31,27,23,0.06) 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, #1F1B17 0%, rgba(31,27,23,0.9) 8%, rgba(31,27,23,0) 38%), linear-gradient(180deg, rgba(31,27,23,0.7) 0%, rgba(31,27,23,0) 22%)"></div>
+    <div class="smoke" aria-hidden="true" style="position: absolute; left: -4%; right: -4%; bottom: -240px; height: 480px; pointer-events: none; mix-blend-mode: screen; opacity: 0.9"></div>
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+
+    <header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 44px">
+      <a href="#" aria-label="Guitarrista music school, на головну" style="display: block; line-height: 0"><img src="../assets/img/logo.svg" alt="Guitarrista music school" style="height: 58px; width: 162px"></a>
+      <nav aria-label="Головне меню" style="display: flex; flex-wrap: wrap; gap: 34px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase">
+        <a href="#why">Чому ми</a>
+        <a href="#directions">Напрямки</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 2px">
+        <a class="soc" href="https://www.instagram.com/guitarrista_school/" aria-label="Instagram" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 44px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg></a>
+        <a class="soc" href="#" aria-label="Facebook" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 44px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15Z"></path></svg></a>
+        <a class="neon" href="#cta" style="margin-left: 12px; display: inline-flex; align-items: center; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 24px; border: 2px solid #D04814; border-radius: 999px; color: #FCF8EC; box-shadow: 0 0 4px rgba(208,72,20,.7), 0 0 14px rgba(208,72,20,.45)">Записатися</a>
+      </div>
+    </header>
+
+    <div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; gap: 28px; box-sizing: border-box; width: 50%; min-width: 560px; padding: 40px 40px 64px 44px; opacity: 1">
+      
+      
+      
+      <h1 style="margin: 0; font-family: &quot;Oswald&quot;; font-weight: 900; font-size: 68px; line-height: 1.1; font-style: normal; max-width: 900px; width: 772px; text-transform: uppercase">Від перших нот&nbsp;<br>до сольних&nbsp;виступів</h1><p style="margin: 0; max-width: 600px; font-size: 19px; line-height: 1.6; color: #E2DACD">Музична школа в Рівному. Вчимо грати на гітарі, барабанах, фортепіано, укулеле і співати. Займаємося індивідуально, у групі або онлайн.</p><div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+        <a class="eq-cta" href="#cta" style="display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; background: #D04814; color: #FCF8EC; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Записатися на безкоштовний урок<svg class="arr" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        
+      </div>
+    </div>
+
+    
+  </section>
+
+  <section id="why" aria-labelledby="why-title" style="position: relative; overflow: hidden; border-radius: 0; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 104px 72px; display: flex; flex-direction: column; align-items: center; gap: 64px">
+    <div class="smoke" aria-hidden="true" style="position: absolute; left: -4%; right: -4%; top: -238px; height: 480px; pointer-events: none; mix-blend-mode: screen; opacity: 0.9"></div>
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 900px">
+      <h2 id="why-title" style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; text-transform: uppercase">Чому обирають Guitarrista</h2>
+      
+    </div>
+    <ul style="position: relative; width: 100%; max-width: 1200px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 20px">
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(-8deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"></path>
+  <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5"></path>
+  <circle cx="16" cy="7" r="5"></circle></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Справжня сцена</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Учні виступають на концертах, беруть участь у конкурсах і отримують сценічний&nbsp;досвід.</p></li>
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(6deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Підхід до кожного</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Індивідуальні методики, дружня атмосфера й підтримка на кожному&nbsp;кроці.</p></li>
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(-4deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+  <circle cx="12" cy="8" r="6"></circle></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Нагороди за досягнення</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Сертифікати й бонуси мотивують рости, тож навчання стає&nbsp;захопливим.</p></li>
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(9deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="M10 2v2"></path>
+  <path d="M14 2v2"></path>
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path>
+  <path d="M6 2v2"></path></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Кав’ярня для батьків</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Поки дитина на уроці, можна випити кави, перекусити й спокійно&nbsp;зачекати.</p></li>
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(-6deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+  <circle cx="12" cy="10" r="3"></circle></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">У центрі Рівного</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Легко дістатися з будь-якої частини&nbsp;міста.</p></li>
+        <li class="why" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 32px 24px 36px; box-shadow: inset 0 0 0 1px rgba(208,72,20,0.35); background-color: rgba(252,248,236,0.03)"><div class="pk" aria-hidden="true" style="position: relative; width: 108px; height: 108px"><svg viewBox="0 0 64 64" style="position: absolute; left: 0; top: 0; width: 108px; height: 108px; transform: rotate(4deg)"><path d="M32 61 C24 54 7 37 6 21 C5 9 17 3 32 3 C47 3 59 9 58 21 C57 37 40 54 32 61 Z" fill="#D04814"></path></svg><svg viewBox="0 0 24 24" fill="none" stroke="#FCF8EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 32px; top: 22px; width: 44px; height: 44px"><path d="M12 7v14"></path>
+  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"></path>
+  <rect x="3" y="7" width="18" height="4" rx="1"></rect></svg></div><h3 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Перший урок безкоштовно</h3><p style="margin: 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Спробуйте без ризику й зайвих сумнівів, а далі вирішуйте&nbsp;самі.</p><a href="#cta" class="why-go" aria-label="Записатися на безкоштовний урок" style="position: absolute; inset: 0; border-radius: 28px; z-index: 2"><span class="why-arr" style="position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a></li>
+      </ul>
+  </section>
+  <section id="directions" aria-labelledby="dir-title" style="position: relative; overflow: hidden; border-radius: 0; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 40px 72px 64px">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px">
+      <h2 id="dir-title" style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; text-transform: uppercase">Напрямки навчання</h2>
+      <p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Займаємося індивідуально, у групі або онлайн. Оберіть інструмент, а програму підберемо під&nbsp;вас.</p>
+    </div>
+    <ul style="position: relative; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(252,248,236,0.16)">
+      <li class="dir" style="position: relative; border-top: 1px solid rgba(252,248,236,0.16)">
+        <a href="#cta-guitar" class="dir-row" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px 56px; align-items: center; gap: 32px; padding: 30px 8px; color: #FCF8EC">
+          <span class="dir-name" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase">Гітара</span>
+          <span style="font-size: 16px; line-height: 1.55; color: #C9C0B3">Акустика, класика чи електро. Від перших акордів до власних&nbsp;соло.</span>
+          <span class="dir-arr" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <img class="dir-pic" src="../assets/img/dir-guitar.jpg" alt="Викладач грає на електрогітарі на сцені" style="--r: -5deg; position: absolute; left: 58%; top: 50%; width: 220px; height: 275px; object-fit: cover; border-radius: 16px; z-index: 2; pointer-events: none">
+      </li>
+      <li class="dir" style="position: relative; border-top: 1px solid rgba(252,248,236,0.16)">
+        <a href="#cta-drums" class="dir-row" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px 56px; align-items: center; gap: 32px; padding: 30px 8px; color: #FCF8EC">
+          <span class="dir-name" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase">Барабани</span>
+          <span style="font-size: 16px; line-height: 1.55; color: #C9C0B3">Ритм, координація і грув. Граємо під улюблені&nbsp;треки.</span>
+          <span class="dir-arr" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <img class="dir-pic" src="../assets/img/dir-drums.jpg" alt="Учениця грає на барабанах" style="--r: 4deg; position: absolute; left: 58%; top: 50%; width: 220px; height: 275px; object-fit: cover; border-radius: 16px; z-index: 2; pointer-events: none">
+      </li>
+      <li class="dir" style="position: relative; border-top: 1px solid rgba(252,248,236,0.16)">
+        <a href="#cta-piano" class="dir-row" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px 56px; align-items: center; gap: 32px; padding: 30px 8px; color: #FCF8EC">
+          <span class="dir-name" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase">Фортепіано</span>
+          <span style="font-size: 16px; line-height: 1.55; color: #C9C0B3">Ноти, техніка й улюблені мелодії: від класики до сучасних&nbsp;хітів.</span>
+          <span class="dir-arr" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <img class="dir-pic" src="../assets/img/dir-piano.jpg" alt="Учень грає на клавішних" style="--r: -3deg; position: absolute; left: 58%; top: 50%; width: 220px; height: 275px; object-fit: cover; border-radius: 16px; z-index: 2; pointer-events: none">
+      </li>
+      <li class="dir" style="position: relative; border-top: 1px solid rgba(252,248,236,0.16)">
+        <a href="#cta-ukulele" class="dir-row" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px 56px; align-items: center; gap: 32px; padding: 30px 8px; color: #FCF8EC">
+          <span class="dir-name" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase">Укулеле</span>
+          <span style="font-size: 16px; line-height: 1.55; color: #C9C0B3">Легкий старт у музиці: прості акорди й улюблені&nbsp;пісні.</span>
+          <span class="dir-arr" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <img class="dir-pic" src="../assets/img/dir-ukulele.jpg" alt="Руки грають на укулеле" style="--r: 5deg; position: absolute; left: 58%; top: 50%; width: 220px; height: 275px; object-fit: cover; border-radius: 16px; z-index: 2; pointer-events: none">
+      </li>
+      <li class="dir" style="position: relative; border-top: 1px solid rgba(252,248,236,0.16)">
+        <a href="#cta-vocal" class="dir-row" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 340px 56px; align-items: center; gap: 32px; padding: 30px 8px; color: #FCF8EC">
+          <span class="dir-name" style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase">Вокал</span>
+          <span style="font-size: 16px; line-height: 1.55; color: #C9C0B3">Дихання, сила голосу й упевненість на&nbsp;сцені.</span>
+          <span class="dir-arr" style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </a>
+        <img class="dir-pic" src="../assets/img/dir-vocal.jpg" alt="Співачка виступає на сцені з гуртом" style="--r: -4deg; position: absolute; left: 58%; top: 50%; width: 220px; height: 275px; object-fit: cover; border-radius: 16px; z-index: 2; pointer-events: none">
+      </li>
+    </ul>
+  </section>
+    <section id="reviews" aria-labelledby="rev-title" style="position: relative; overflow: hidden; border-radius: 0; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 72px 72px 48px">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px">
+      <h2 id="rev-title" style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; text-transform: uppercase">Що кажуть про&nbsp;нас</h2>
+      <div style="display: flex; align-items: center; gap: 28px">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 64px; line-height: 1">4,9</span>
+          <span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 22px; height: 22px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 22px; height: 22px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 22px; height: 22px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 22px; height: 22px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 22px; height: 22px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span><span style="font-size: 14px; color: #C9C0B3">середня оцінка в Google, 160&nbsp;відгуків</span></span>
+        </div>
+        <a class="ghost-go" href="https://share.google/HA6qsfdwjoIWkf941" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border: 1.5px solid #D04814; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase">Усі відгуки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <ul style="position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Дуже класна музична школа! Чудовий викладацький склад, підхід до учнів і головне — дитина не втратила бажання за кілька місяців і навчилася дуже швидко грати!&nbsp;Дякую!»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Oksana Brant</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Моя донька була на першому пробному занятті, їй дуже сподобалося, казала, викладачка на всі 100, в неї море позитивних&nbsp;емоцій.»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Людмила Антонюк</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Була тільки на пробному уроці з акустичної гітари, все чудово, конект з вчителем, відчувається комфорт у команді навіть за малий проміжок мого перебування у&nbsp;вас.»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Mil</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Сподобалось все, особливо що викладачі вокалу знайомі з усіма жанрами і підтримують вивчити будь-який вибір учня, і я справді прогресую в&nbsp;вокалі.»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Яна Рудович</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Захоплююче заняття, знайдуть підхід до кожного, доступно і зрозуміло навчатимуть чути, відчувати, відтворювати, у легкій приємній творчій&nbsp;атмосфері!»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Марія</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+      <li class="rev" style="display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; border: 1px solid rgba(252,248,236,0.1); background: rgba(252,248,236,0.035)">
+        <span style="display: flex; gap: 3px; color: #D04814"><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" style="width: 18px; height: 18px"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
+        <p style="flex: 1; margin: 0; font-size: 17px; line-height: 1.6; color: #E2DACD">«Все дуже сподобалося. Викладачі вічливі, привітні, готові допомогти. 5&nbsp;зірочок тут мало, я би поставила&nbsp;100/5.»</p>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Таня Кравчук</span><span style="font-size: 13px; color: #C9C0B3">Відгук у&nbsp;Google</span></span>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section aria-labelledby="free-title" style="position: relative; overflow: hidden; border-radius: 0; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 48px 72px 72px">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <div style="position: relative; overflow: hidden; padding: 88px 80px; border-radius: 28px; border: 1px solid rgba(208,72,20,0.4); background: radial-gradient(60% 110% at 50% 55%, rgba(208,72,20,0.24), rgba(208,72,20,0) 70%), rgba(252,248,236,0.03)">
+      <svg aria-hidden="true" viewBox="0 0 1268 510" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><g fill="none" stroke="#FCF8EC" stroke-opacity="0.12" stroke-width="1.5"><path d="M-20 330 C180 230 330 430 634 340 S1060 220 1300 280" /><path d="M-20 346 C180 230 330 430 634 356 S1060 220 1300 296" /><path d="M-20 362 C180 230 330 430 634 372 S1060 220 1300 312" /><path d="M-20 378 C180 230 330 430 634 388 S1060 220 1300 328" /><path d="M-20 394 C180 230 330 430 634 404 S1060 220 1300 344" /></g><g transform="translate(70 250) rotate(-8) scale(3.0)" stroke="#D04814" stroke-opacity="0.75" fill="#D04814" fill-opacity="0.75" stroke-width="0.93" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(190 330) rotate(6) scale(2.8)" stroke="#D04814" stroke-opacity="0.7" fill="#D04814" fill-opacity="0.7" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g><g transform="translate(1050 250) rotate(-4) scale(3.2)" stroke="#D04814" stroke-opacity="0.8" fill="#D04814" fill-opacity="0.8" stroke-width="0.87" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><path d="M21 6 9 9.5"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(1160 190) rotate(10) scale(2.8)" stroke="#D04814" stroke-opacity="0.7" fill="#D04814" fill-opacity="0.7" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></g><g transform="translate(150 70) rotate(-14) scale(2.0)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" fill-opacity="0.16" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></g><g transform="translate(1130 390) rotate(-12) scale(2.0)" stroke="#FCF8EC" stroke-opacity="0.16" fill="none" fill-opacity="0.16" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="4"/><path d="M16 18V2"/></g><g transform="translate(1180 40) rotate(12) scale(1.7)" stroke="#FCF8EC" stroke-opacity="0.14" fill="none" fill-opacity="0.14" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g><g transform="translate(60 420) rotate(-6) scale(1.7)" stroke="#FCF8EC" stroke-opacity="0.14" fill="none" fill-opacity="0.14" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><path d="M21 6 9 9.5"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></g></svg>
+      <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+        <h2 id="free-title" style="margin: 0; max-width: 960px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.05; text-transform: uppercase">Сумніваєтесь, чи підійде вам наша&nbsp;школа?</h2>
+        <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DACD">Запишіться на безкоштовний ознайомчий урок: побачите школу, дізнаєтесь, як побудовані заняття, і відчуєте нашу&nbsp;атмосферу.</p>
+        <a class="eq-cta" href="#cta" style="margin-top: 12px; display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; background: #D04814; color: #FCF8EC; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase">Записатися на безкоштовний урок<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section id="faq" aria-labelledby="faq-title" style="position: relative; overflow: hidden; border-radius: 0; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 72px 72px 112px">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <div style="position: relative; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 80px; align-items: start">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+        <h2 id="faq-title" style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; text-transform: uppercase">Часті&nbsp;питання</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C0B3">Не знайшли відповідь? Напишіть нам в Instagram, і ми&nbsp;відповімо.</p>
+        <a class="ghost-go" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border: 1.5px solid #D04814; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase">Написати в Instagram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div style="border-bottom: 1px solid rgba(252,248,236,0.16)">
+      <details class="faq" open style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Як проходить перший безкоштовний урок?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">Це знайомство: ви побачите школу, познайомитеся з викладачем і спробуєте інструмент. Викладач оцінить рівень і разом з вами підбере напрям та формат&nbsp;занять.</p>
+      </details>
+      <details class="faq" style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Як побудоване навчання?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">Ми структуруємо матеріал так, щоб він був зрозумілим і давав результат якнайшвидше. Займаємося індивідуально або в групі, а між уроками учні закріплюють матеріал&nbsp;самостійно.</p>
+      </details>
+      <details class="faq" style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Чи можна займатися онлайн?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">Так. Проводимо індивідуальні онлайн-уроки гри на гітарі для будь-якого рівня, у зручний для вас&nbsp;час.</p>
+      </details>
+      <details class="faq" style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Чи будуть у дитини виступи?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">Так, сцена — частина навчання. Учні грають на шкільних концертах, виступають у гуртах і беруть участь у конкурсах, зокрема в Буковелі та&nbsp;Карпатах.</p>
+      </details>
+      <details class="faq" style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Що робити батькам під час уроку?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">У школі є кав’ярня: поки дитина на занятті, можна випити кави, перекусити й спокійно&nbsp;зачекати.</p>
+      </details>
+      <details class="faq" style="border-top: 1px solid rgba(252,248,236,0.16)">
+        <summary style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 4px; cursor: pointer; list-style: none">
+          <span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 28px; line-height: 1.25; text-transform: uppercase">Чи можна вчитися самостійно?</span>
+          <span class="faq-ic" aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #D04814; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 20px; height: 20px"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <p style="margin: 0; padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; color: #C9C0B3">Так, і ми це підтримуємо. Викладач дасть матеріали й завдання для практики вдома, щоб прогрес не зупинявся між&nbsp;уроками.</p>
+      </details>
+      </div>
+    </div>
+  </section>
+  <section id="contacts" aria-labelledby="contacts-title" style="position: relative; overflow: hidden; border-radius: 0 0 32px 32px; margin-top: -16px; background: #1F1B17; color: #FCF8EC; padding: 72px 72px 40px">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <h2 id="contacts-title" style="position: relative; margin: 0 0 40px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.1; text-transform: uppercase">Контакти</h2>
+    <div style="position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: stretch">
+      <div style="position: relative; overflow: hidden; min-height: 640px; border-radius: 28px; border: 1px solid rgba(252,248,236,0.1)">
+        <svg aria-hidden="true" viewBox="0 0 620 580" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect width="620" height="580" fill="#191612"/><rect x="455" y="360" width="120" height="90" rx="14" fill="#262a1f"/><rect x="70" y="150" width="90" height="70" rx="12" fill="#262a1f"/><path d="M-30 560 C80 500 150 540 210 470 C260 410 230 360 250 300 C270 200 200 120 260 -20" stroke="#263130" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M-20 120 L640 70" stroke="#3a322a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-20 330 C160 300 380 330 640 260" stroke="#3a322a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M120 -20 L180 600" stroke="#332c25" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M300 -20 C310 200 290 380 300 600" stroke="#3a322a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M-20 470 L640 520" stroke="#2e2822" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M420 -20 L460 600" stroke="#2e2822" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-20 220 L640 180" stroke="#2e2822" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M540 -20 L520 600" stroke="#2e2822" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M40 -20 L70 600" stroke="#29241f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-20 40 L640 10" stroke="#29241f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200 140 L470 120" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M360 200 L380 470" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-20 400 L640 420" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M480 230 L620 330" stroke="#29241f" stroke-width="6" fill="none" stroke-linecap="round"/><text x="312" y="140" style="font-family: 'Manrope', sans-serif; font-size: 12px; fill: #8a8076; letter-spacing: 0.04em" transform="rotate(88 312 140)">вул. Соборна</text><text x="215" y="500" style="font-family: 'Manrope', sans-serif; font-size: 12px; fill: #8a8076; letter-spacing: 0.04em; fill: #5e7470" transform="rotate(-50 215 500)">р. Устя</text><g transform="translate(300 300)"><circle r="46" fill="#D04814" fill-opacity="0.18" class="pulse"/><circle r="22" fill="#D04814" fill-opacity="0.25"/><path d="M0 -4C0 -4 -21 -25 -21 -41a21 21 0 0 1 42 0c0 16-21 37-21 37Z" fill="#D04814"/><circle cy="-41" r="8" fill="#FCF8EC"/></g></svg>
+        <div style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px 18px 24px; border-radius: 20px; background: rgba(31,27,23,0.88); border: 1px solid rgba(252,248,236,0.12); backdrop-filter: blur(6px)">
+          <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 22px; text-transform: uppercase">вул. Соборна, 56</span><span style="font-size: 14px; color: #C9C0B3">Рівне, центр міста</span></span>
+          <a class="eq-cta" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0%2C%2056%2C%20%D0%A0%D1%96%D0%B2%D0%BD%D0%B5" target="_blank" rel="noopener" style="flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; background: #D04814; color: #FCF8EC; border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase">Маршрут<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 20px">
+        <div style="flex: 1; padding: 44px 40px 40px; border-radius: 28px; border: 1px solid rgba(208,72,20,0.35); background: rgba(252,248,236,0.03)">
+          <h3 style="margin: 0 0 10px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase">Запис на безкоштовний&nbsp;урок</h3>
+          <p style="margin: 0 0 28px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Залиште контакти, і адміністратор зателефонує, щоб підібрати зручний&nbsp;час.</p>
+          <form action="#" onsubmit="return false" style="display: flex; flex-direction: column; gap: 16px">
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Ім’я<input class="fld" type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Телефон<input class="fld" type="tel" name="phone" autocomplete="tel" placeholder="+380 __ ___ __ __" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Бажаний напрям<span style="position: relative; display: block"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled selected>Оберіть інструмент</option><option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span></label>
+            <button type="submit" class="eq-cta" style="margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 60px; border: 0; border-radius: 999px; background: #D04814; color: #FCF8EC; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Записатися<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+        </div>
+        <div style="display: flex; gap: 20px">
+          <a class="soc-pill" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; border: 1.5px solid rgba(252,248,236,0.22); border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>Instagram</a>
+          <a class="soc-pill" href="#" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; border: 1.5px solid rgba(252,248,236,0.22); border-radius: 999px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+        </div>
+      </div>
+    </div>
+    <footer style="position: relative; margin-top: 72px; padding-top: 32px; border-top: 1px solid rgba(252,248,236,0.16)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px">
+        <a href="#" aria-label="Guitarrista music school, на початок" style="display: block; line-height: 0"><img src="../assets/img/logo.svg" alt="Guitarrista music school" style="height: 46px; width: 129px"></a>
+        <nav aria-label="Меню у футері" style="display: flex; gap: 34px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase"><a class="fl" href="#why">Чому ми</a><a class="fl" href="#directions">Напрямки</a><a class="fl" href="#reviews">Відгуки</a><a class="fl" href="#faq">Питання</a><a class="fl" href="#contacts">Контакти</a></nav>
+        <span style="display: flex; gap: 6px">
+        <a class="soc" href="https://www.instagram.com/guitarrista_school/" target="_blank" rel="noopener" aria-label="Instagram" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+        <a class="soc" href="#" aria-label="Facebook" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </span>
+      </div>
+      <p style="margin: 28px 0 0; font-size: 14px; color: #C9C0B3">© 2026 Guitarrista music school, Рівне</p>
+    </footer>
+  </section>
+</div>
+<div id="cta" class="modal" role="dialog" aria-modal="true" aria-labelledby="cta-title" style="position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 24px; font-family: 'Manrope', system-ui, sans-serif">
+  <span id="cta-guitar" class="tg" aria-hidden="true"></span><span id="cta-drums" class="tg" aria-hidden="true"></span><span id="cta-piano" class="tg" aria-hidden="true"></span><span id="cta-ukulele" class="tg" aria-hidden="true"></span><span id="cta-vocal" class="tg" aria-hidden="true"></span><a href="#" class="modal-bg" aria-label="Закрити" style="position: absolute; inset: 0; background: rgba(14,11,9,0.72); backdrop-filter: blur(6px)"></a>
+  <div class="modal-card" style="position: relative; overflow: hidden; box-sizing: border-box; width: 100%; max-width: 520px; padding: 48px 44px 44px; border-radius: 28px; background: #1F1B17; color: #FCF8EC; border: 1px solid rgba(208,72,20,0.35); box-shadow: 0 40px 100px -30px rgba(0,0,0,0.8)">
+    <div class="grain" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none"></div>
+    <a href="#" class="modal-x" aria-label="Закрити" style="position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(252,248,236,0.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 18px; height: 18px"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <h2 id="cta-title" style="position: relative; margin: 0 48px 12px 0; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; text-transform: uppercase">Запис на безкоштовний&nbsp;урок</h2>
+    <p style="position: relative; margin: 0 0 32px; font-size: 16px; line-height: 1.55; color: #C9C0B3">Залиште контакти, і адміністратор зателефонує, щоб підібрати зручний&nbsp;час.</p>
+    <form action="#" onsubmit="return false" style="position: relative; display: flex; flex-direction: column; gap: 18px">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Ім’я<input class="fld" type="text" name="name" autocomplete="name" placeholder="Як до вас звертатися" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Телефон<input class="fld" type="tel" name="phone" autocomplete="tel" placeholder="+380 __ ___ __ __" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9C0B3">Бажаний напрям<span class="sel sel-def" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled selected>Оберіть інструмент</option><option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span><span class="sel sel-guitar" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled>Оберіть інструмент</option><option selected>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span><span class="sel sel-drums" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled>Оберіть інструмент</option><option>Гітара</option><option selected>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span><span class="sel sel-piano" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled>Оберіть інструмент</option><option>Гітара</option><option>Барабани</option><option selected>Фортепіано</option><option>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span><span class="sel sel-ukulele" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled>Оберіть інструмент</option><option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option selected>Укулеле</option><option>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span><span class="sel sel-vocal" style="position: relative"><select class="fld" name="direction" required style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(252,248,236,0.18); background: rgba(252,248,236,0.05); color: #FCF8EC; font-family: 'Manrope', sans-serif; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 48px"><option value="" disabled>Оберіть інструмент</option><option>Гітара</option><option>Барабани</option><option>Фортепіано</option><option>Укулеле</option><option selected>Вокал</option><option>Ще не визначилися</option></select><svg viewBox="0 0 24 24" fill="none" stroke="#D04814" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none"><path d="m6 9 6 6 6-6"/></svg></span></label>
+      <button type="submit" class="eq-cta" style="margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 60px; border: 0; border-radius: 999px; background: #D04814; color: #FCF8EC; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Записатися<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</div>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
