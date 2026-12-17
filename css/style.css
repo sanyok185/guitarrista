@@ -1173,7 +1173,7 @@ mark.todo {
 .why-li--free { display: flex; }
 .why--ticket {
   --notch: 13px;
-  --tear: 54px;
+  --tear: 38px;
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
@@ -1247,7 +1247,7 @@ mark.todo {
   .why--award .why__title, .why--cafe .why__title { font-size: clamp(26px, 2.2vw, 32px); }
   .why--award .why__text p, .why--cafe .why__text p { font-size: 16px; }
 
-  .why--ticket { --tear: 60px; padding: 0 32px 32px; min-height: 250px; }
+  .why--ticket { --tear: 44px; padding: 0 32px 32px; min-height: 250px; }
   .why--ticket .why__title { font-size: clamp(28px, 2.4vw, 34px); }
   .why--ticket .why__text p { font-size: 16px; }
   .why-bento .why--ticket .why__arr { bottom: 30px; right: 30px; }
