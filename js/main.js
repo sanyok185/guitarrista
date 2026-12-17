@@ -378,3 +378,48 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
     });
   });
 })();
+
+/* Поява блоків при скролі */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var STEP = 50, MAX = 5;
+  var hero = ['.header', '.hero__title', '.hero__text', '.hero__cta'];
+  var onScroll = [
+    '.why-section__title', '.section-head', '.faq-section__title', '.contacts__title',
+    '.why', '.dir__row', '.rev', '.faq-section__aside', '.faq',
+    '.free__title', '.free__text', '.free__cta',
+    '.map', '.form-card', '.soc-pills'
+  ];
+
+  document.documentElement.classList.add('rv-on');
+
+  hero.forEach(function (sel, i) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    el.classList.add('rv');
+    el.style.setProperty('--rv-d', (i * STEP * 2) + 'ms');
+    requestAnimationFrame(function () { el.classList.add('rv-in'); });
+  });
+
+  var els = document.querySelectorAll(onScroll.join(','));
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0, batch = [];
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      // стрічка відгуків на мобільному: картки за краєм екрана з’являються разом з видимими
+      if (e.target.matches('.rev')) {
+        e.target.parentNode.querySelectorAll('.rev.rv:not(.rv-in)').forEach(function (r) { if (batch.indexOf(r) < 0) batch.push(r); });
+      } else if (batch.indexOf(e.target) < 0) batch.push(e.target);
+    });
+    batch.forEach(function (el) {
+      el.style.setProperty('--rv-d', (Math.min(n++, MAX) * STEP) + 'ms');
+      el.classList.add('rv-in');
+      el.addEventListener('animationend', function () { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d'); }, { once: true });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+  els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+})();
