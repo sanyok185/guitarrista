@@ -340,7 +340,7 @@ section { scroll-margin-top: 0; }
 /* =========================================================
    Банер
    ========================================================= */
-.free { padding-top: 0; border-top: 0; }
+.free { padding-top: 20px; border-top: 0; }
 .free__box {
   position: relative;
   overflow: hidden;
