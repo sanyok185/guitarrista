@@ -379,31 +379,45 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
   });
 })();
 
-/* Поява блоків при скролі */
+/* Поява блоків при скролі.
+   Варіанти (data-rv): mask — заголовок виїжджає з-під лінії; wipe — фото відкривається знизу;
+   row — рядок напрямку заходить зліва; up — підйом. Усе один раз, без пружинок. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var STEP = 50, MAX = 5;
-  var hero = ['.header', '.hero__title', '.hero__text', '.hero__cta'];
-  var onScroll = [
-    '.why-section__title', '.section-head', '.faq-section__title', '.contacts__title',
-    '.why', '.dir__row', '.rev', '.faq-section__aside', '.faq',
-    '.free__title', '.free__text', '.free__cta',
-    '.map', '.form-card', '.soc-pills'
+  var STEP = 90, MAX = 5;
+  var variants = [
+    ['mask', '.why-section__title, .section-head .h2, .faq-section__title, .contacts__title, .free__title'],
+    ['wipe', '.why--stage, .map'],
+    ['row', '.dir__row'],
+    ['up', '.why--award, .why--cafe, .why-li--free, .section-head__text, .reviews__meta, .rev, .faq-section__aside, .faq, .free__text, .free__cta, .form-card, .soc-pills']
   ];
+  var hero = [['up', '.header'], ['mask', '.hero__title'], ['up', '.hero__text'], ['up', '.hero__cta']];
 
   document.documentElement.classList.add('rv-on');
 
-  hero.forEach(function (sel, i) {
-    var el = document.querySelector(sel);
+  hero.forEach(function (h, i) {
+    var el = document.querySelector(h[1]);
     if (!el) return;
     el.classList.add('rv');
-    el.style.setProperty('--rv-d', (i * STEP * 2) + 'ms');
+    el.dataset.rv = h[0];
+    el.style.setProperty('--rv-d', (i === 0 ? 0 : 120 + i * 140) + 'ms');
     requestAnimationFrame(function () { el.classList.add('rv-in'); });
   });
 
-  var els = document.querySelectorAll(onScroll.join(','));
+  var els = [];
+  variants.forEach(function (v) {
+    document.querySelectorAll(v[1]).forEach(function (el) {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      el.dataset.rv = v[0];
+      els.push(el);
+    });
+  });
+  // порядок спостереження = порядок у документі, щоб черговість була природною
+  els.sort(function (a, b) { return a.compareDocumentPosition(b) & 2 ? 1 : -1; });
+
   var io = new IntersectionObserver(function (entries) {
     var n = 0, batch = [];
     entries.forEach(function (e) {
@@ -416,12 +430,11 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
     batch.forEach(function (el) {
       el.style.setProperty('--rv-d', (Math.min(n++, MAX) * STEP) + 'ms');
       el.classList.add('rv-in');
-      el.addEventListener('animationend', function () { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d'); }, { once: true });
       io.unobserve(el);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
-  els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  els.forEach(function (el) { io.observe(el); });
 })();
 
 /* Кнопка «Нагору» */
