@@ -207,7 +207,7 @@ section { scroll-margin-top: 0; }
   font-family: var(--f-head);
   font-weight: 700;
   font-size: clamp(28px, 8vw, 31px);
-  line-height: 1.1;
+  line-height: 1.22;
   text-transform: uppercase;
 }
 .hero__text { font-size: 15px; line-height: 1.6; color: var(--text-2); }
