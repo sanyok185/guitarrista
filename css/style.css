@@ -1087,8 +1087,15 @@ mark.todo {
 .reviews .rev__meta, .reviews .rev__date, .reviews .rev small { color: rgba(31,27,23,.55); }
 .reviews .btn--ghost { color: var(--bg); }
 
+/* Кремовий блок з відступами від країв; контент лишається на тій самій сітці */
+.reviews.section { --inset: 10px; margin-inline: var(--inset); padding-left: calc(var(--gutter) - var(--inset)); }
 @media (min-width: 768px) {
-  .reviews.section { border-radius: 32px; }
+  .reviews.section {
+    --inset: clamp(14px, 1.6vw, 28px);
+    border-radius: 32px;
+    padding-left: calc(var(--px) - var(--inset));
+    padding-right: calc(var(--px) - var(--inset));
+  }
 }
 @media (hover: hover) {
   .reviews .rev:hover { border-color: rgba(208,72,20,.45); }
