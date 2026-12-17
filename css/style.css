@@ -1279,6 +1279,17 @@ mark.todo {
   .why--ticket:hover .why__arr { background-color: var(--text); color: var(--accent); }
 }
 
+/* Банер: кілька кремових ноток для настрою */
+.free__note { position: absolute; pointer-events: none; color: rgba(252,248,236,.1); }
+.free__note--a { width: 26px; left: 5%; top: 4%; transform: rotate(-12deg); }
+.free__note--b { width: 50px; right: 4%; bottom: 2.5%; transform: rotate(8deg); color: rgba(252,248,236,.08); }
+.free__note--c { width: 18px; right: 6%; top: 5%; transform: rotate(14deg); color: rgba(252,248,236,.08); }
+@media (min-width: 768px) {
+  .free__note--a { width: 64px; left: 7%; top: 18%; }
+  .free__note--b { width: 120px; right: 7%; bottom: 14%; }
+  .free__note--c { width: 40px; right: 8%; top: 12%; }
+}
+
 /* Поява при скролі: один раз, підйом 10px, 0.5s, крок 50ms (затримку ставить JS) */
 html.rv-on .rv:not(.rv-in) { opacity: 0; }
 html.rv-on .rv-in {
