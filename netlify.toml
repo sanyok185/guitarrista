@@ -1,0 +1,9 @@
+# Netlify: публікуємо лише файли сайту, без design-reference і server
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r index.html css js assets dist/"
+  publish = "dist"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
