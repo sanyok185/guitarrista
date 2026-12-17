@@ -641,7 +641,13 @@ section { scroll-margin-top: 8px; }
    ДЕСКТОП, від 768px
    ========================================================= */
 @media (min-width: 768px) {
-  :root { --gutter: 40px; }
+  :root {
+    --gutter: 40px;
+    /* Ширина вмісту на великих екранах; поля по боках ростуть, полотно лишається на всю ширину */
+    --container: 1140px;
+    --px: max(clamp(40px, 5vw, 72px), calc((100% - var(--container)) / 2));
+    --px-hero: max(44px, calc((100% - var(--container)) / 2));
+  }
 
   .page { padding: 14px; }
   .canvas { border-radius: 32px; }
@@ -676,9 +682,11 @@ section { scroll-margin-top: 8px; }
     display: block;
     background: linear-gradient(0deg, #1F1B17 0%, rgba(31,27,23,.9) 8%, rgba(31,27,23,0) 38%), linear-gradient(180deg, rgba(31,27,23,.7) 0%, rgba(31,27,23,0) 22%);
   }
+  /* Один суцільний шар диму через межу секцій: hero його не обрізає, тому шва немає */
+  .hero { overflow: visible; z-index: auto; }
   .smoke--hero { display: block; bottom: -240px; }
 
-  .header { padding: 26px 44px; }
+  .header { padding: 26px var(--px-hero); }
   .header__logo img { height: 58px; width: 162px; filter: none; }
 
   .hero__body {
@@ -687,9 +695,9 @@ section { scroll-margin-top: 8px; }
     justify-content: center;
     align-items: flex-start;
     gap: 28px;
-    width: 50%;
-    min-width: 560px;
-    padding: 40px 40px 64px 44px;
+    width: calc(var(--px-hero) + clamp(516px, 46vw, 662px));
+    max-width: 100%;
+    padding: 40px 40px 64px var(--px-hero);
   }
   .hero__title { font-size: clamp(48px, 4.72vw, 68px); }
   .hero__text { max-width: 600px; font-size: clamp(17px, 1.32vw, 19px); }
@@ -702,10 +710,9 @@ section { scroll-margin-top: 8px; }
     flex-direction: column;
     align-items: center;
     gap: 64px;
-    padding: clamp(80px, 7.2vw, 104px) clamp(40px, 5vw, 72px);
+    padding: clamp(80px, 7.2vw, 104px) var(--px);
     margin-top: -16px;
   }
-  .why-section > .smoke { display: block; top: -238px; }
   .why-section__title { position: relative; margin: 0; max-width: 900px; }
 
   .why-grid {
@@ -713,7 +720,6 @@ section { scroll-margin-top: 8px; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
-    max-width: 1200px;
   }
   .why-li { display: flex; }
   .why {
@@ -761,7 +767,7 @@ section { scroll-margin-top: 8px; }
   .why--free:focus-visible .why__arr { background-color: var(--accent); color: var(--text); }
 
   /* ---- Напрямки ---- */
-  .dirs { padding: 40px clamp(40px, 5vw, 72px) 64px; margin-top: -16px; }
+  .dirs { padding: 40px var(--px) 64px; margin-top: -16px; }
   .section-head {
     position: relative;
     display: flex;
@@ -810,7 +816,7 @@ section { scroll-margin-top: 8px; }
   .dir__row:focus-visible .dir__arr { background-color: var(--accent); color: var(--text); }
 
   /* ---- Відгуки ---- */
-  .reviews { padding: 72px clamp(40px, 5vw, 72px) 48px; margin-top: -16px; }
+  .reviews { padding: 72px var(--px) 48px; margin-top: -16px; }
   .reviews__head { flex-wrap: wrap; }
   .reviews__head .h2 { padding-right: 0; }
   .reviews__meta { margin: 0; display: flex; align-items: center; gap: 28px; }
@@ -838,7 +844,7 @@ section { scroll-margin-top: 8px; }
   }
 
   /* ---- Банер ---- */
-  .free { padding: 48px clamp(40px, 5vw, 72px) 72px; margin-top: -16px; }
+  .free { padding: 48px var(--px) 72px; margin-top: -16px; }
   .free__box {
     padding: 88px clamp(40px, 5.5vw, 80px);
     border-radius: 28px;
@@ -853,7 +859,7 @@ section { scroll-margin-top: 8px; }
 
   /* ---- Часті питання ---- */
   .faq-section {
-    padding: 72px clamp(40px, 5vw, 72px) 112px;
+    padding: 72px var(--px) 112px;
     margin-top: -16px;
     grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -871,7 +877,7 @@ section { scroll-margin-top: 8px; }
   .faq > p { padding: 0 96px 32px 4px; font-size: 17px; line-height: 1.65; }
 
   /* ---- Контакти ---- */
-  .contacts { padding: 72px clamp(40px, 5vw, 72px) 40px; margin-top: -16px; }
+  .contacts { padding: 72px var(--px) 40px; margin-top: -16px; }
   .contacts__title { margin-bottom: 40px; }
   .contacts__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
   .map { height: auto; min-height: 640px; border-radius: 28px; }

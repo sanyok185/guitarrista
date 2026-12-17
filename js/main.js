@@ -124,6 +124,13 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
     openModal('');
   }
 
+  /* ---------- Часті питання: відкрите лише одне ---------- */
+  // Атрибут name на <details> робить це в нових браузерах, тут запасний варіант для старих.
+  const faqs = document.querySelectorAll('.faq');
+  faqs.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) faqs.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+
   /* ---------- Форми ---------- */
   function setMsg(form, text, isError) {
     const msg = form.querySelector('.form-msg');
