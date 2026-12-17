@@ -942,15 +942,15 @@ section { scroll-margin-top: 0; }
   .footer {
     margin-top: 72px;
     padding-top: 32px;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "logo nav soc" "copy copy copy";
     column-gap: 32px;
   }
   .footer__logo img { height: 46px; width: 129px; }
   .footer__nav { margin: 0; justify-content: center; gap: 12px 34px; font-size: 15px; }
-  .footer__soc { gap: 6px; }
+  .footer__soc { gap: 6px; justify-self: end; }
   .footer__soc .soc svg { width: 26px; height: 26px; }
-  .footer__copy { margin-top: 28px; font-size: 14px; }
+  .footer__copy { margin-top: 28px; font-size: 14px; text-align: center; }
 
   /* ---- Попап ---- */
   .modal { padding: 24px; }
@@ -969,6 +969,10 @@ section { scroll-margin-top: 0; }
 }
 @media (min-width: 1100px) {
   .burger:not(.burger--close) { display: none; }
+  /* Три колонки: крайні однакові, тож меню стоїть рівно по центру сторінки */
+  .header { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .header__logo { justify-self: start; }
+  .header__side { justify-self: end; }
   .header__nav {
     display: flex;
     flex-wrap: wrap;
@@ -1024,6 +1028,7 @@ section { scroll-margin-top: 0; }
   .faq > p { padding-right: 72px; }
   .footer { grid-template-columns: 1fr auto; grid-template-areas: "logo soc" "nav nav" "copy copy"; }
   .footer__nav { justify-content: flex-start; margin-top: 24px; }
+  .footer__copy { text-align: left; }
   .contacts__grid { grid-template-columns: 1fr; }
   .map { min-height: 420px; }
 }
