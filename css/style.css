@@ -713,7 +713,7 @@ section { scroll-margin-top: 0; }
   }
   .hero__photo {
     inset: 0 0 0 auto;
-    width: 72%;
+    width: 62%;
     background-position: 0% 35%;
   }
   .hero__shade--x {
