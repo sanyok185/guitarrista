@@ -337,7 +337,6 @@ section { scroll-margin-top: 8px; }
 .rev__text { flex: 1; font-size: 15px; line-height: 1.6; color: var(--text-2); }
 .rev__author { display: flex; flex-direction: column; gap: 2px; }
 .rev__name { font-weight: 600; font-size: 15px; }
-.rev__src { font-size: 12px; color: var(--text-3); }
 
 /* =========================================================
    Банер
@@ -842,7 +841,6 @@ section { scroll-margin-top: 8px; }
   .rev .stars svg { width: 18px; height: 18px; }
   .rev__text { font-size: 17px; }
   .rev__name { font-size: 16px; }
-  .rev__src { font-size: 13px; }
   @media (hover: hover) {
     .rev:hover { transform: translateY(-6px); border-color: rgba(208,72,20,.45); }
   }
