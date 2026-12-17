@@ -715,6 +715,9 @@ section { scroll-margin-top: 0; }
     inset: 0 0 0 auto;
     width: 62%;
     background-position: 0% 35%;
+    /* Лівий край фото сам плавно розчиняється у фон, тож межі не видно на жодній ширині */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, rgba(0,0,0,.8) 28%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, rgba(0,0,0,.8) 28%, #000 42%);
   }
   .hero__shade--x {
     background: linear-gradient(90deg, #1F1B17 0%, #1F1B17 26%, rgba(31,27,23,.86) 36%, rgba(31,27,23,.7) 46%, rgba(31,27,23,.42) 56%, rgba(31,27,23,.16) 68%, rgba(31,27,23,.06) 80%, rgba(31,27,23,.06) 100%);
@@ -1000,13 +1003,15 @@ section { scroll-margin-top: 0; }
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--text);
+    background: var(--accent);
     box-shadow: 0 0 4px rgba(208,72,20,.7), 0 0 14px rgba(208,72,20,.45);
-    transition: box-shadow .3s ease-out, text-shadow .3s ease-out;
+    transition: background-color .3s ease-out, border-color .3s ease-out, box-shadow .3s ease-out;
   }
   .neon:hover, .neon:focus-visible {
     color: var(--text);
-    box-shadow: 0 0 6px #D04814, 0 0 22px rgba(208,72,20,.85), inset 0 0 12px rgba(208,72,20,.6);
-    text-shadow: 0 0 10px #FF8A50;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 8px #D04814, 0 0 26px rgba(208,72,20,.9), 0 0 48px rgba(208,72,20,.45);
   }
 }
 
@@ -1031,6 +1036,25 @@ section { scroll-margin-top: 0; }
   .footer__copy { text-align: left; }
   .contacts__grid { grid-template-columns: 1fr; }
   .map { min-height: 420px; }
+}
+
+/* Мобільний футер: усе по центру, меню двома рівними рядками */
+@media (max-width: 767px) {
+  .footer {
+    grid-template-columns: 1fr;
+    grid-template-areas: "logo" "nav" "soc" "copy";
+    justify-items: center;
+    text-align: center;
+  }
+  .footer__logo { justify-self: center; }
+  .footer__nav {
+    justify-content: center;
+    max-width: 300px;
+    gap: 14px 22px;
+    margin-top: 26px;
+  }
+  .footer__soc { margin-top: 18px; gap: 8px; }
+  .footer__copy { margin-top: 14px; }
 }
 
 /* =========================================================
