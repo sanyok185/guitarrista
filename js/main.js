@@ -44,6 +44,139 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
     }, reduce ? 0 : 450);
   };
 
+
+  /* ---------- Випадаючий список у стилі сайту ----------
+     Справжній <select> лишається в формі (значення, скидання),
+     а користувач бачить кнопку й список, які ми малюємо самі. */
+  let csCount = 0;
+  const closeAllCs = (except) => document.querySelectorAll('.cs.is-open').forEach((c) => { if (c !== except) c._close(); });
+
+  document.querySelectorAll('.sel').forEach((wrap) => {
+    const select = wrap.querySelector('select');
+    const id = `cs-${++csCount}`;
+    const opts = [...select.options].filter((o) => !o.disabled);
+    const placeholder = select.querySelector('option[disabled]')?.text || '';
+
+    wrap.classList.add('cs');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fld cs__btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    const labelText = wrap.closest('label')?.querySelector('.sr-only')?.textContent || placeholder;
+    btn.innerHTML = '<span class="cs__value"></span>';
+
+    const list = document.createElement('ul');
+    list.className = 'cs__list';
+    list.id = id;
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', labelText);
+    list.tabIndex = -1;
+    opts.forEach((o, i) => {
+      const li = document.createElement('li');
+      li.className = 'cs__opt';
+      li.id = `${id}-${i}`;
+      li.setAttribute('role', 'option');
+      li.dataset.value = o.value;
+      li.innerHTML = `<span>${o.text}</span><svg class="cs__check" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      list.appendChild(li);
+    });
+
+    select.before(btn);
+    wrap.appendChild(list);
+    // Клік по <label> не повинен фокусувати прихований select
+    // і не повинен пересилати клік зі списку на кнопку
+    wrap.closest('label')?.addEventListener('click', (e) => { if (!btn.contains(e.target)) e.preventDefault(); });
+    list.addEventListener('mousedown', (e) => e.preventDefault());
+
+    const items = [...list.children];
+    let active = -1;
+
+    const sync = () => {
+      const val = select.value;
+      const cur = opts.find((o) => o.value === val && val !== '');
+      btn.querySelector('.cs__value').textContent = cur ? cur.text : placeholder;
+      btn.classList.toggle('is-empty', !cur);
+      btn.setAttribute('aria-label', `${labelText}: ${cur ? cur.text : 'не вибрано'}`);
+      items.forEach((li) => li.setAttribute('aria-selected', String(li.dataset.value === val)));
+    };
+
+    const setActive = (i) => {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach((li, k) => li.classList.toggle('is-active', k === active));
+      list.setAttribute('aria-activedescendant', items[active].id);
+      // Прокручуємо лише сам список, не сторінку
+      const li = items[active];
+      if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop - 6;
+      else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight + 6;
+    };
+
+    const open = () => {
+      closeAllCs(wrap);
+      // Відкриваємо вгору, якщо внизу екрана не вистачає місця
+      const r = btn.getBoundingClientRect();
+      wrap.classList.toggle('cs--up', window.innerHeight - r.bottom < 330 && r.top > window.innerHeight - r.bottom);
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      const sel = items.findIndex((li) => li.dataset.value === select.value);
+      setActive(sel >= 0 ? sel : 0);
+      list.focus({ preventScroll: true });
+    };
+    const close = (focusBtn = true) => {
+      if (!wrap.classList.contains('is-open')) return;
+      wrap.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (focusBtn) btn.focus({ preventScroll: true });
+    };
+    const choose = (i) => {
+      select.value = items[i].dataset.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      close();
+    };
+    wrap._close = () => close(false);
+
+    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
+    btn.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') { close(false); }
+      else if (e.key.length === 1) {
+        const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+        if (k >= 0) setActive(k);
+      }
+    });
+    list.addEventListener('mousemove', (e) => {
+      const li = e.target.closest('.cs__opt');
+      if (li) setActive(items.indexOf(li));
+    });
+    list.addEventListener('click', (e) => {
+      const li = e.target.closest('.cs__opt');
+      if (li) choose(items.indexOf(li));
+    });
+
+    select.addEventListener('change', () => {
+      sync();
+      btn.classList.remove('is-invalid');
+      btn.removeAttribute('aria-invalid');
+    });
+    select.form?.addEventListener('reset', () => setTimeout(sync));
+    select._cs = { sync, btn };
+    sync();
+  });
+
+  document.addEventListener('click', (e) => { if (!e.target.closest('.cs')) closeAllCs(); });
+
   /* ---------- Мобільне меню ---------- */
   const menu = document.getElementById('mobile-menu');
   const burger = document.querySelector('.header .burger');
@@ -84,6 +217,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
     } else {
       modalSelect.selectedIndex = 0;
     }
+    if (modalSelect._cs) modalSelect._cs.sync();
     show(modal);
     setTimeout(() => {
       const first = modal.querySelector('input[name="name"]');
@@ -162,6 +296,10 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
       const isBad = bad.includes(f);
       f.classList.toggle('is-invalid', isBad);
       if (isBad) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+      if (f._cs) {
+        f._cs.btn.classList.toggle('is-invalid', isBad);
+        if (isBad) f._cs.btn.setAttribute('aria-invalid', 'true'); else f._cs.btn.removeAttribute('aria-invalid');
+      }
     });
 
     if (bad.length) {
@@ -169,7 +307,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/guitarrista_school/';
         ? 'Перевірте номер телефону: потрібно щонайменше 10&nbsp;цифр.'
         : bad[0] === dir ? 'Оберіть, будь ласка, бажаний&nbsp;напрям.' : 'Вкажіть, будь ласка, як до вас&nbsp;звертатися.';
       setMsg(form, text, true);
-      bad[0].focus();
+      (bad[0]._cs ? bad[0]._cs.btn : bad[0]).focus();
       return false;
     }
     return true;
