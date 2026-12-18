@@ -847,9 +847,12 @@ section { scroll-margin-top: 0; }
     transition: opacity .3s ease, transform .35s var(--ease);
     box-shadow: 0 24px 60px -20px rgba(0,0,0,.8);
   }
+  .dir:last-child .dir__pic { transform: translate(-50%, -76%) rotate(0deg) scale(.88); }
   @media (hover: hover) {
     .dir__row:hover .dir__name { transform: translateX(16px); }
     .dir__row:hover .dir__pic { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+    /* В останньому рядку фото піднімається вище, щоб не залазити на секцію відгуків */
+    .dir:last-child .dir__row:hover .dir__pic { transform: translate(-50%, -80%) rotate(var(--r)) scale(1); }
     .dir__row:hover .dir__arr { background-color: var(--accent); color: var(--text); }
   }
   .dir__row:focus-visible { outline-offset: -2px; }
