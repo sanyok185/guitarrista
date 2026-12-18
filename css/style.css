@@ -1318,6 +1318,17 @@ body.is-locked .to-top { opacity: 0; pointer-events: none; }
 @media (hover: hover) { .to-top:hover { background: var(--accent); } }
 @media (min-width: 768px) { .to-top { right: 28px; bottom: 28px; width: 56px; height: 56px; } }
 
+/* Скролбар сторінки: темна доріжка, ледь помітний теплий повзунок */
+html { scrollbar-width: thin; scrollbar-color: rgba(252,248,236,.18) var(--bg); }
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: var(--bg); }
+html::-webkit-scrollbar-thumb {
+  background: rgba(252,248,236,.16);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover { background: rgba(208,72,20,.7); }
+
 /* Поява при скролі: один раз, ease-out без пружинок. Затримку по черзі ставить JS (--rv-d) */
 html.rv-on .rv:not(.rv-in) { opacity: 0; }
 html.rv-on .rv-in {
